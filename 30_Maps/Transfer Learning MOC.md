@@ -8,6 +8,7 @@ tags: [map]
 - [[Transfer Learning]]
 - [[Domain Adaptation]]
 - [[Pre-training and Fine-tuning]]
+- [[Universal Model]]
 
 ## Transfer settings in LOB research
 - Cross-asset (stock → stock)
@@ -17,5 +18,10 @@ tags: [map]
 
 ## Papers
 <!-- Agent adds papers here, grouped by transfer setting -->
+### Cross-asset
+- 📚 [[2026-12-01_sirignano_universal-features-of-price-formation]]: Sirignano & Cont (2019). Pooled model beats stock-specific models on 25/25 unseen stocks (+1.45% accuracy). Zero-shot, no fine-tuning.
+
+### Cross-regime / cross-time
+- 📚 [[2026-12-01_sirignano_universal-features-of-price-formation]]: same model stays accurate on Jan–Mar 2017 without recalibration (trained Jan 2014 – May 2015).
 
 Back to [[_Index]]

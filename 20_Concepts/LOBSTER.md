@@ -12,7 +12,7 @@ A data service that reconstructs limit order books for Nasdaq stocks from exchan
 Many stocks and dates make it a natural source for cross-asset and cross-period transfer experiments.
 
 ## Papers
-<!-- Agent adds papers here -->
+- [[2026-12-01_sirignano_universal-features-of-price-formation]]: uses LOBSTER-reconstructed Nasdaq Level III data for ~1,000 stocks, 2014–2017.
 
 ## Related concepts
 [[Limit Order Book]] · [[FI-2010]]

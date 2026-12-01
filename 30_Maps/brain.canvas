@@ -17,7 +17,7 @@
    "x": -420,
    "y": -120,
    "width": 340,
-   "height": 420,
+   "height": 640,
    "color": "4"
   },
   {
@@ -27,7 +27,7 @@
    "x": 0,
    "y": -120,
    "width": 340,
-   "height": 420,
+   "height": 640,
    "color": "5"
   },
   {
@@ -37,7 +37,7 @@
    "x": 420,
    "y": -120,
    "width": 340,
-   "height": 420,
+   "height": 640,
    "color": "3"
   },
   {
@@ -147,10 +147,47 @@
    "type": "file",
    "file": "30_Maps/Research Gaps.md",
    "x": 20,
-   "y": 380,
+   "y": 580,
    "width": 300,
    "height": 70,
    "color": "1"
+  },
+  {
+   "id": "p-sirignano-2019",
+   "type": "file",
+   "file": "10_Papers/2026-12-01_sirignano_universal-features-of-price-formation.md",
+   "x": 40,
+   "y": 320,
+   "width": 260,
+   "height": 90,
+   "color": "5"
+  },
+  {
+   "id": "c-um",
+   "type": "file",
+   "file": "20_Concepts/Universal Model.md",
+   "x": 40,
+   "y": 440,
+   "width": 260,
+   "height": 60
+  },
+  {
+   "id": "c-lstm",
+   "type": "file",
+   "file": "20_Concepts/LSTM.md",
+   "x": -380,
+   "y": 320,
+   "width": 260,
+   "height": 60
+  },
+  {
+   "id": "c-lm",
+   "type": "file",
+   "file": "20_Concepts/Long Memory.md",
+   "x": -380,
+   "y": 420,
+   "width": 260,
+   "height": 60
   }
  ],
  "edges": [
@@ -249,6 +286,75 @@
    "id": "e-index-gaps",
    "fromNode": "index",
    "toNode": "gaps"
+  },
+  {
+   "id": "e-p-sirignano-2019-c-um",
+   "fromNode": "p-sirignano-2019",
+   "toNode": "c-um",
+   "label": "introduces"
+  },
+  {
+   "id": "e-p-sirignano-2019-c-tl",
+   "fromNode": "p-sirignano-2019",
+   "toNode": "c-tl",
+   "label": "transfers to unseen stocks"
+  },
+  {
+   "id": "e-p-sirignano-2019-c-mid",
+   "fromNode": "p-sirignano-2019",
+   "toNode": "c-mid",
+   "label": "predicts next-move direction"
+  },
+  {
+   "id": "e-p-sirignano-2019-c-lstm",
+   "fromNode": "p-sirignano-2019",
+   "toNode": "c-lstm",
+   "label": "uses"
+  },
+  {
+   "id": "e-p-sirignano-2019-c-lm",
+   "fromNode": "p-sirignano-2019",
+   "toNode": "c-lm",
+   "label": "finds evidence of"
+  },
+  {
+   "id": "e-p-sirignano-2019-c-ns",
+   "fromNode": "p-sirignano-2019",
+   "toNode": "c-ns",
+   "label": "tests stability under"
+  },
+  {
+   "id": "e-p-sirignano-2019-c-lobster",
+   "fromNode": "p-sirignano-2019",
+   "toNode": "c-lobster",
+   "label": "evaluates on"
+  },
+  {
+   "id": "e-c-um-c-tl",
+   "fromNode": "c-um",
+   "toNode": "c-tl",
+   "label": "is a form of"
+  },
+  {
+   "id": "e-c-lstm-c-lm",
+   "fromNode": "c-lstm",
+   "toNode": "c-lm",
+   "label": "captures"
+  },
+  {
+   "id": "e-moc-lob-c-lstm",
+   "fromNode": "moc-lob",
+   "toNode": "c-lstm"
+  },
+  {
+   "id": "e-moc-lob-c-lm",
+   "fromNode": "moc-lob",
+   "toNode": "c-lm"
+  },
+  {
+   "id": "e-moc-tl-c-um",
+   "fromNode": "moc-tl",
+   "toNode": "c-um"
   }
  ]
 }

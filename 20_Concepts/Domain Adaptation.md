@@ -12,7 +12,7 @@ A form of transfer learning where the task stays the same but the data distribut
 Different stocks, exchanges and periods are different domains of the same prediction task, so LOB transfer is often a domain adaptation problem.
 
 ## Papers
-<!-- Agent adds papers here -->
+- [[2026-12-01_sirignano_universal-features-of-price-formation]]: shows plain pooling across stocks works without any adaptation. Normalisation and grouping by sector or tick size didn't help, so this is the baseline a DA method must beat.
 
 ## Related concepts
 [[Transfer Learning]] · [[Non-Stationarity]]

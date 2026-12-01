@@ -12,7 +12,7 @@ Training a model on a large, broad dataset first (pre-training), then adapting i
 A possible route to LOB foundation models: pre-train on many assets, then fine-tune on a new or illiquid one.
 
 ## Papers
-<!-- Agent adds papers here -->
+- [[2026-12-01_sirignano_universal-features-of-price-formation]]: the "pool many assets, train one big model" idea behind LOB foundation models, tested in 2018 without a fine-tuning step.
 
 ## Related concepts
-[[Transfer Learning]]
+[[Transfer Learning]] · [[Universal Model]]

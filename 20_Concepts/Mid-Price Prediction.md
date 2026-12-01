@@ -12,7 +12,7 @@ Forecasting how the mid-price (the average of the best bid and best ask) will mo
 The standard task in LOB deep learning. Results depend heavily on label definition, horizon and threshold, so compare these carefully across papers before drawing conclusions about transfer.
 
 ## Papers
-<!-- Agent adds papers here -->
+- [[2026-12-01_sirignano_universal-features-of-price-formation]]: predicts the direction of the next mid-price change in event time (binary, ±1), not a fixed-horizon three-class label.
 
 ## Related concepts
 [[Limit Order Book]] · [[Non-Stationarity]]
