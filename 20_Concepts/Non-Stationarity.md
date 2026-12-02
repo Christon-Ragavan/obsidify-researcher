@@ -13,6 +13,7 @@ It's the main reason LOB models degrade over time. In effect, transferring acros
 
 ## Papers
 - [[2026-12-01_sirignano_universal-features-of-price-formation]]: accuracy stays stable a year or more out of sample, and longer training windows beat shorter ones. The authors note this does not mean the data itself is stationary.
+- [[2026-12-02_zhang_deeplob]]: handles drift by re-normalising inputs with a rolling 5-day window; out-of-sample accuracy on the last 3 months of 2017 is stable day to day.
 
 ## Related concepts
 [[Domain Adaptation]] · [[Mid-Price Prediction]]

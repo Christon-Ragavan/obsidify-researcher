@@ -17,7 +17,7 @@
    "x": -420,
    "y": -120,
    "width": 340,
-   "height": 640,
+   "height": 1040,
    "color": "4"
   },
   {
@@ -27,7 +27,7 @@
    "x": 0,
    "y": -120,
    "width": 340,
-   "height": 640,
+   "height": 1040,
    "color": "5"
   },
   {
@@ -37,7 +37,7 @@
    "x": 420,
    "y": -120,
    "width": 340,
-   "height": 640,
+   "height": 1040,
    "color": "3"
   },
   {
@@ -147,7 +147,7 @@
    "type": "file",
    "file": "30_Maps/Research Gaps.md",
    "x": 20,
-   "y": 580,
+   "y": 960,
    "width": 300,
    "height": 70,
    "color": "1"
@@ -186,6 +186,52 @@
    "file": "20_Concepts/Long Memory.md",
    "x": -380,
    "y": 420,
+   "width": 260,
+   "height": 60
+  },
+  {
+   "id": "p-zhang-2019",
+   "type": "file",
+   "file": "10_Papers/2026-12-02_zhang_deeplob.md",
+   "x": -380,
+   "y": 520,
+   "width": 260,
+   "height": 90,
+   "color": "4"
+  },
+  {
+   "id": "c-deeplob",
+   "type": "file",
+   "file": "20_Concepts/DeepLOB.md",
+   "x": -380,
+   "y": 640,
+   "width": 260,
+   "height": 60
+  },
+  {
+   "id": "c-cnn",
+   "type": "file",
+   "file": "20_Concepts/Convolutional Neural Network.md",
+   "x": -380,
+   "y": 740,
+   "width": 260,
+   "height": 60
+  },
+  {
+   "id": "c-labels",
+   "type": "file",
+   "file": "20_Concepts/Mid-Price Labelling.md",
+   "x": -380,
+   "y": 840,
+   "width": 260,
+   "height": 60
+  },
+  {
+   "id": "c-lse",
+   "type": "file",
+   "file": "20_Concepts/London Stock Exchange.md",
+   "x": 460,
+   "y": 240,
    "width": 260,
    "height": 60
   }
@@ -355,6 +401,110 @@
    "id": "e-moc-tl-c-um",
    "fromNode": "moc-tl",
    "toNode": "c-um"
+  },
+  {
+   "id": "e-p-zhang-2019-c-deeplob",
+   "fromNode": "p-zhang-2019",
+   "toNode": "c-deeplob",
+   "label": "introduces"
+  },
+  {
+   "id": "e-p-zhang-2019-c-cnn",
+   "fromNode": "p-zhang-2019",
+   "toNode": "c-cnn",
+   "label": "uses"
+  },
+  {
+   "id": "e-p-zhang-2019-c-lstm",
+   "fromNode": "p-zhang-2019",
+   "toNode": "c-lstm",
+   "label": "uses"
+  },
+  {
+   "id": "e-p-zhang-2019-c-fi",
+   "fromNode": "p-zhang-2019",
+   "toNode": "c-fi",
+   "label": "evaluates on"
+  },
+  {
+   "id": "e-p-zhang-2019-c-lse",
+   "fromNode": "p-zhang-2019",
+   "toNode": "c-lse",
+   "label": "evaluates on"
+  },
+  {
+   "id": "e-p-zhang-2019-c-tl",
+   "fromNode": "p-zhang-2019",
+   "toNode": "c-tl",
+   "label": "transfers to unseen stocks"
+  },
+  {
+   "id": "e-p-zhang-2019-c-mid",
+   "fromNode": "p-zhang-2019",
+   "toNode": "c-mid",
+   "label": "predicts up/stationary/down"
+  },
+  {
+   "id": "e-p-zhang-2019-c-labels",
+   "fromNode": "p-zhang-2019",
+   "toNode": "c-labels",
+   "label": "uses smoothed k-step labels"
+  },
+  {
+   "id": "e-p-zhang-2019-c-da",
+   "fromNode": "p-zhang-2019",
+   "toNode": "c-da",
+   "label": "normalises per stock (implicit adaptation)"
+  },
+  {
+   "id": "e-p-zhang-2019-p-sirignano-2019",
+   "fromNode": "p-zhang-2019",
+   "toNode": "p-sirignano-2019",
+   "label": "builds on"
+  },
+  {
+   "id": "e-c-deeplob-c-cnn",
+   "fromNode": "c-deeplob",
+   "toNode": "c-cnn",
+   "label": "combines"
+  },
+  {
+   "id": "e-c-deeplob-c-lstm",
+   "fromNode": "c-deeplob",
+   "toNode": "c-lstm",
+   "label": "combines"
+  },
+  {
+   "id": "e-c-labels-c-mid",
+   "fromNode": "c-labels",
+   "toNode": "c-mid",
+   "label": "defines target of"
+  },
+  {
+   "id": "e-c-lse-c-lob",
+   "fromNode": "c-lse",
+   "toNode": "c-lob",
+   "label": "contains"
+  },
+  {
+   "id": "e-moc-lob-c-deeplob",
+   "fromNode": "moc-lob",
+   "toNode": "c-deeplob"
+  },
+  {
+   "id": "e-moc-lob-c-cnn",
+   "fromNode": "moc-lob",
+   "toNode": "c-cnn"
+  },
+  {
+   "id": "e-moc-lob-c-labels",
+   "fromNode": "moc-lob",
+   "toNode": "c-labels"
+  },
+  {
+   "id": "e-moc-data-c-lse",
+   "fromNode": "moc-data",
+   "toNode": "c-lse"
   }
  ]
 }

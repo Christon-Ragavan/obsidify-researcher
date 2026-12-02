@@ -72,7 +72,7 @@ This is the baseline result for cross-asset transfer in LOB prediction, even tho
 
 ## Links
 Concepts: [[Universal Model]] · [[Transfer Learning]] · [[Domain Adaptation]] · [[Pre-training and Fine-tuning]] · [[Non-Stationarity]] · [[Mid-Price Prediction]] · [[Limit Order Book]] · [[LSTM]] · [[Long Memory]] · [[LOBSTER]]
-Related papers: none in the vault yet.
+Related papers: [[2026-12-02_zhang_deeplob]] (cites this paper; 5 → 5 stock transfer on the LSE)
 Maps: [[LOB Prediction MOC]] · [[Transfer Learning MOC]] · [[Datasets & Benchmarks MOC]] · [[Research Gaps]]
 
 ## ❓ Questions for Christon
