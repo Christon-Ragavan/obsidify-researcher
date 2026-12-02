@@ -13,6 +13,7 @@ It is the simplest form of cross-asset transfer, and the baseline any transfer o
 
 ## Papers
 - [[2026-12-01_sirignano_universal-features-of-price-formation]]: a pooled LSTM trained on ~500 Nasdaq stocks beats stock-specific models and transfers to unseen stocks (25/25, +1.45% accuracy on average).
+- [[2026-12-02_zhang_deeplob]]: a much smaller version of the idea. Trained on 5 LSE stocks, DeepLOB loses at most 1.55 accuracy points on 5 unseen stocks; the authors call this "universal features".
 
 ## Related concepts
 [[Transfer Learning]] · [[Pre-training and Fine-tuning]] · [[Domain Adaptation]] · [[Non-Stationarity]]

@@ -13,6 +13,7 @@ Many LOB models are built on LSTMs, often with convolution layers in front. The 
 
 ## Papers
 - [[2026-12-01_sirignano_universal-features-of-price-formation]]: 3 LSTM layers (50 units each) plus a ReLU layer, trained on pooled Nasdaq data. Beats a feed-forward (Markovian) network.
+- [[2026-12-02_zhang_deeplob]]: a 64-unit LSTM after convolution and Inception layers; the authors note it needs ~10× fewer parameters than a fully connected layer of the same width.
 
 ## Related concepts
-[[Long Memory]] · [[Mid-Price Prediction]] · [[Universal Model]]
+[[Long Memory]] · [[Mid-Price Prediction]] · [[Universal Model]] · [[DeepLOB]] · [[Convolutional Neural Network]]

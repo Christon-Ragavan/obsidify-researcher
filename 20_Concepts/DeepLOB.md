@@ -1,0 +1,18 @@
+---
+type: concept
+aliases: [Deep LOB, DeepLOB model, CNN-LSTM LOB model]
+tags: [concept, model]
+---
+# DeepLOB
+
+## Definition
+A deep model for [[Mid-Price Prediction]] from raw LOB snapshots (Zhang, Zohren & Roberts, 2019). Convolution blocks summarise the 10 price levels of each snapshot, an Inception module looks at several time scales, and an [[LSTM]] (64 units) feeds a 3-class softmax (up / stationary / down). About 60k parameters. Input: the last 100 LOB states × 40 features.
+
+## Why it matters for LOB / transfer learning
+It is the standard baseline in LOB deep learning, and most new models report against it on [[FI-2010]]. It is also one of the first LOB papers to run an explicit cross-stock transfer test (5 training stocks → 5 unseen stocks on the LSE), so it is the reference point for any cross-asset claim.
+
+## Papers
+- [[2026-12-02_zhang_deeplob]]: introduces the model. State of the art on FI-2010 at the time; on unseen LSE stocks, accuracy drops by at most 1.55 points.
+
+## Related concepts
+[[Convolutional Neural Network]] · [[LSTM]] · [[Mid-Price Labelling]] · [[Universal Model]] · [[Transfer Learning]]
