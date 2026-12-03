@@ -234,6 +234,51 @@
    "y": 240,
    "width": 260,
    "height": 60
+  },
+  {
+   "id": "p-ntakaris-2018",
+   "type": "file",
+   "file": "10_Papers/2026-12-03_ntakaris_benchmark-dataset-mid-price-forecasting.md",
+   "x": 460,
+   "y": 340,
+   "width": 260,
+   "height": 90
+  },
+  {
+   "id": "c-wf",
+   "type": "file",
+   "file": "20_Concepts/Walk-Forward Validation.md",
+   "x": 460,
+   "y": 460,
+   "width": 260,
+   "height": 60
+  },
+  {
+   "id": "c-nordic",
+   "type": "file",
+   "file": "20_Concepts/Nasdaq Nordic.md",
+   "x": 460,
+   "y": 560,
+   "width": 260,
+   "height": 60
+  },
+  {
+   "id": "c-hand",
+   "type": "file",
+   "file": "20_Concepts/Handcrafted LOB Features.md",
+   "x": 460,
+   "y": 660,
+   "width": 260,
+   "height": 60
+  },
+  {
+   "id": "c-norm",
+   "type": "file",
+   "file": "20_Concepts/Feature Normalisation.md",
+   "x": 40,
+   "y": 540,
+   "width": 260,
+   "height": 60
   }
  ],
  "edges": [
@@ -505,6 +550,98 @@
    "id": "e-moc-data-c-lse",
    "fromNode": "moc-data",
    "toNode": "c-lse"
+  },
+  {
+   "id": "e-p-ntakaris-2018-c-fi",
+   "fromNode": "p-ntakaris-2018",
+   "toNode": "c-fi",
+   "label": "introduces"
+  },
+  {
+   "id": "e-p-ntakaris-2018-c-nordic",
+   "fromNode": "p-ntakaris-2018",
+   "toNode": "c-nordic",
+   "label": "evaluates on"
+  },
+  {
+   "id": "e-p-ntakaris-2018-c-mid",
+   "fromNode": "p-ntakaris-2018",
+   "toNode": "c-mid",
+   "label": "benchmarks"
+  },
+  {
+   "id": "e-p-ntakaris-2018-c-labels",
+   "fromNode": "p-ntakaris-2018",
+   "toNode": "c-labels",
+   "label": "defines 0.002-threshold labels"
+  },
+  {
+   "id": "e-p-ntakaris-2018-c-norm",
+   "fromNode": "p-ntakaris-2018",
+   "toNode": "c-norm",
+   "label": "compares 3 schemes of"
+  },
+  {
+   "id": "e-p-ntakaris-2018-c-wf",
+   "fromNode": "p-ntakaris-2018",
+   "toNode": "c-wf",
+   "label": "defines day-based protocol"
+  },
+  {
+   "id": "e-p-ntakaris-2018-c-hand",
+   "fromNode": "p-ntakaris-2018",
+   "toNode": "c-hand",
+   "label": "uses 144"
+  },
+  {
+   "id": "e-p-zhang-2019-p-ntakaris-2018",
+   "fromNode": "p-zhang-2019",
+   "toNode": "p-ntakaris-2018",
+   "label": "evaluates on benchmark of"
+  },
+  {
+   "id": "e-c-fi-c-nordic",
+   "fromNode": "c-fi",
+   "toNode": "c-nordic",
+   "label": "sourced from"
+  },
+  {
+   "id": "e-c-norm-c-da",
+   "fromNode": "c-norm",
+   "toNode": "c-da",
+   "label": "simple form of"
+  },
+  {
+   "id": "e-c-wf-c-ns",
+   "fromNode": "c-wf",
+   "toNode": "c-ns",
+   "label": "tests robustness to"
+  },
+  {
+   "id": "e-c-hand-c-lob",
+   "fromNode": "c-hand",
+   "toNode": "c-lob",
+   "label": "computed from"
+  },
+  {
+   "id": "e-moc-data-c-nordic",
+   "fromNode": "moc-data",
+   "toNode": "c-nordic"
+  },
+  {
+   "id": "e-moc-data-c-wf",
+   "fromNode": "moc-data",
+   "toNode": "c-wf"
+  },
+  {
+   "id": "e-moc-lob-c-hand",
+   "fromNode": "moc-lob",
+   "toNode": "c-hand"
+  },
+  {
+   "id": "e-moc-tl-c-norm",
+   "fromNode": "moc-tl",
+   "toNode": "c-norm"
   }
  ]
 }

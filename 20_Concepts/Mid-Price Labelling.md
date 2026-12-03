@@ -14,6 +14,7 @@ Accuracy numbers are only comparable when labels match. Changing k, the smoothin
 ## Papers
 - [[2026-12-01_sirignano_universal-features-of-price-formation]]: binary direction of the next mid-price change in event time. No horizon or threshold.
 - [[2026-12-02_zhang_deeplob]]: smoothed 3-class labels with horizons k = 10–100 events, and two different smoothing formulas for FI-2010 and LSE. α is not reported.
+- [[2026-12-03_ntakaris_benchmark-dataset-mid-price-forecasting]]: defines the FI-2010 labels: change from the current mid-price to the mean of the next k mid-prices, k = 1, 2, 3, 5, 10, one fixed threshold of 0.002 for all stocks. 💭 Agent reading (unconfirmed): each FI-2010 sample covers 10 events, so these k may correspond to DeepLOB's k = 10–100 raw events, and DeepLOB's unreported α may be this 0.002.
 
 ## Related concepts
-[[Mid-Price Prediction]] · [[FI-2010]] · [[DeepLOB]]
+[[Mid-Price Prediction]] · [[FI-2010]] · [[DeepLOB]] · [[Walk-Forward Validation]]
