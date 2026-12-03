@@ -14,6 +14,7 @@ It's the raw input for every model in this project. How an LOB is represented (l
 ## Papers
 - [[2026-12-01_sirignano_universal-features-of-price-formation]]: LOB state plus order flow history from ~1,000 Nasdaq stocks; prediction depends nonlinearly on bid/ask depth.
 - [[2026-12-02_zhang_deeplob]]: the 100 most recent snapshots of 10 levels (price and volume on both sides) as a 100×40 image-like input.
+- [[2026-12-03_ntakaris_benchmark-dataset-mid-price-forecasting]]: 10-level Helsinki book summarised every 10 events as 144 [[Handcrafted LOB Features]]; no order-flow sequence.
 
 ## Related concepts
-[[Mid-Price Prediction]] · [[FI-2010]] · [[LOBSTER]] · [[Long Memory]] · [[London Stock Exchange]] · [[Convolutional Neural Network]]
+[[Mid-Price Prediction]] · [[FI-2010]] · [[LOBSTER]] · [[Long Memory]] · [[London Stock Exchange]] · [[Convolutional Neural Network]] · [[Handcrafted LOB Features]] · [[Nasdaq Nordic]]

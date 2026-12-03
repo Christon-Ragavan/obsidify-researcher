@@ -1,0 +1,19 @@
+---
+type: concept
+aliases: [hand-crafted features, handcrafted features, engineered LOB features, Kercheval-Zhang features, feature engineering]
+tags: [concept]
+---
+# Handcrafted LOB Features
+
+## Definition
+Features designed by hand from the order book instead of learned by a model: spreads, mid-price, differences between levels, mean prices and volumes, accumulated depth differences, time derivatives and event intensities. The best-known set is the one from Kercheval & Zhang (2015), which [[FI-2010]] ships as a 144-dimensional vector.
+
+## Why it matters for LOB / transfer learning
+Hand-crafted features encode assumptions about what matters, and some are scale- or tick-size-dependent (e.g. raw price differences), which can hurt transfer across assets. End-to-end models like [[DeepLOB]] replace them with learned features from raw levels. Whether learned or engineered features transfer better across assets is an open, testable question.
+
+## Papers
+- [[2026-12-03_ntakaris_benchmark-dataset-mid-price-forecasting]]: 144 features in 9 groups (u1–u9) following Kercheval & Zhang (2015); no order-flow features.
+- [[2026-12-02_zhang_deeplob]]: argues against hand-crafted features and uses only the raw 40 level prices and volumes.
+
+## Related concepts
+[[Limit Order Book]] · [[Feature Normalisation]] · [[DeepLOB]] · [[FI-2010]]

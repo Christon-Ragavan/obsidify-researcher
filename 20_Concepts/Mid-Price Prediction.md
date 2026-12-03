@@ -14,6 +14,7 @@ The standard task in LOB deep learning. Results depend heavily on label definiti
 ## Papers
 - [[2026-12-01_sirignano_universal-features-of-price-formation]]: predicts the direction of the next mid-price change in event time (binary, ±1), not a fixed-horizon three-class label.
 - [[2026-12-02_zhang_deeplob]]: three-class (up / stationary / down) on smoothed mid-prices, horizons k = 10–100 events. See [[Mid-Price Labelling]].
+- [[2026-12-03_ntakaris_benchmark-dataset-mid-price-forecasting]]: sets up the task as a public benchmark ([[FI-2010]]): 3 classes, F1 as the headline metric because the stationary class dominates at short horizons.
 
 ## Related concepts
 [[Limit Order Book]] · [[Non-Stationarity]] · [[Mid-Price Labelling]] · [[DeepLOB]]

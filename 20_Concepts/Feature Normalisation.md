@@ -1,0 +1,20 @@
+---
+type: concept
+aliases: [normalisation, normalization, feature normalization, z-score, min-max scaling, decimal precision, input scaling, standardisation]
+tags: [concept]
+---
+# Feature Normalisation
+
+## Definition
+Rescaling input features before training, e.g. z-score (subtract mean, divide by standard deviation), min-max (map to [0, 1]) or decimal precision (divide by a power of 10). What matters as much as the formula is *where the statistics come from*: the whole dataset, the training set, a rolling window of past data, or each asset separately.
+
+## Why it matters for LOB / transfer learning
+LOB prices and volumes live on very different scales across stocks and over time. Per-asset, past-only normalisation is the simplest form of [[Domain Adaptation]]: it puts every stock on one scale before the model sees it. If statistics leak from the test period, it also inflates results. For transfer work it should be reported, and ideally ablated, rather than treated as plumbing.
+
+## Papers
+- [[2026-12-03_ntakaris_benchmark-dataset-mid-price-forecasting]]: releases [[FI-2010]] in z-score, min-max and decimal-precision versions. Switching from raw to z-score lifts the RBF baseline's F1 at k=5 from 0.327 to 0.459. Doesn't say whether statistics are past-only.
+- [[2026-12-02_zhang_deeplob]]: z-scores each stock with the mean and standard deviation of its own previous 5 days. Not ablated.
+- [[2026-12-01_sirignano_universal-features-of-price-formation]]: reports that normalisation did not help the universal model.
+
+## Related concepts
+[[Domain Adaptation]] · [[Non-Stationarity]] · [[Handcrafted LOB Features]] · [[FI-2010]]

@@ -9,6 +9,7 @@ tags: [map]
 - [[Domain Adaptation]]
 - [[Pre-training and Fine-tuning]]
 - [[Universal Model]]
+- [[Feature Normalisation]] (per-asset scaling as the simplest adaptation)
 
 ## Transfer settings in LOB research
 - Cross-asset (stock → stock)
@@ -23,6 +24,7 @@ tags: [map]
 - 📚 [[2026-12-02_zhang_deeplob]]: Zhang, Zohren & Roberts (2019). DeepLOB trained on 5 LSE stocks, tested on 5 unseen ones: accuracy drops by 1.55 / 0.49 / 0.06 points at k = 20 / 50 / 100. No target-trained baseline.
 
 ### Cross-regime / cross-time
+- 📚 [[2026-12-03_ntakaris_benchmark-dataset-mid-price-forecasting]]: Ntakaris et al. (2018). FI-2010's anchored folds test each model on the next unseen day, but within 10 days of one month: a cross-time test in name only. No cross-stock test.
 - 📚 [[2026-12-01_sirignano_universal-features-of-price-formation]]: same model stays accurate on Jan–Mar 2017 without recalibration (trained Jan 2014 – May 2015).
 
 Back to [[_Index]]
