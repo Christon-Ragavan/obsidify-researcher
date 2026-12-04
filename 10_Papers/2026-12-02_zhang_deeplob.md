@@ -102,7 +102,7 @@ At k = 10, two older baselines (MTR, MCSDA) report higher accuracy (86.08, 83.66
 
 ## Links
 Concepts: [[DeepLOB]] · [[Convolutional Neural Network]] · [[LSTM]] · [[Mid-Price Prediction]] · [[Mid-Price Labelling]] · [[Limit Order Book]] · [[FI-2010]] · [[London Stock Exchange]] · [[Transfer Learning]] · [[Universal Model]] · [[Domain Adaptation]] · [[Non-Stationarity]]
-Related papers: [[2026-12-01_sirignano_universal-features-of-price-formation]] (cited by DeepLOB as prior evidence of universal features) · [[2026-12-03_ntakaris_benchmark-dataset-mid-price-forecasting]] (introduces the FI-2010 benchmark DeepLOB reports on)
+Related papers: [[2026-12-01_sirignano_universal-features-of-price-formation]] (cited by DeepLOB as prior evidence of universal features) · [[2026-12-03_ntakaris_benchmark-dataset-mid-price-forecasting]] (introduces the FI-2010 benchmark DeepLOB reports on) · [[2026-12-04_prata_lob-based-deep-learning-benchmark]] (independent reproduction: 71.4 F1 on FI-2010, ≈ 59.5 on new Nasdaq data)
 Maps: [[LOB Prediction MOC]] · [[Transfer Learning MOC]] · [[Datasets & Benchmarks MOC]] · [[Research Gaps]]
 
 ## ❓ Questions for Christon

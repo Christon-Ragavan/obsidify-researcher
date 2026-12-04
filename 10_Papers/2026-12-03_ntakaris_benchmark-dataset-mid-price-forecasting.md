@@ -95,7 +95,7 @@ The paper doesn't frame anything as transfer, but it sets the stage for transfer
 
 ## Links
 Concepts: [[FI-2010]] · [[Nasdaq Nordic]] · [[Handcrafted LOB Features]] · [[Feature Normalisation]] · [[Walk-Forward Validation]] · [[Mid-Price Labelling]] · [[Mid-Price Prediction]] · [[Limit Order Book]] · [[Non-Stationarity]] · [[Domain Adaptation]]
-Related papers: [[2026-12-02_zhang_deeplob]] (evaluates on this benchmark) · [[2026-12-01_sirignano_universal-features-of-price-formation]] (the other early "large data" LOB study)
+Related papers: [[2026-12-02_zhang_deeplob]] (evaluates on this benchmark) · [[2026-12-01_sirignano_universal-features-of-price-formation]] (the other early "large data" LOB study) · [[2026-12-04_prata_lob-based-deep-learning-benchmark]] (re-runs 15 deep models on this benchmark and on new LOBSTER data)
 Maps: [[Datasets & Benchmarks MOC]] · [[LOB Prediction MOC]] · [[Transfer Learning MOC]] · [[Research Gaps]]
 
 ## ❓ Questions for Christon

@@ -17,7 +17,7 @@
    "x": -420,
    "y": -120,
    "width": 340,
-   "height": 1040,
+   "height": 1240,
    "color": "4"
   },
   {
@@ -27,7 +27,7 @@
    "x": 0,
    "y": -120,
    "width": 340,
-   "height": 1040,
+   "height": 1240,
    "color": "5"
   },
   {
@@ -37,7 +37,7 @@
    "x": 420,
    "y": -120,
    "width": 340,
-   "height": 1040,
+   "height": 1240,
    "color": "3"
   },
   {
@@ -147,7 +147,7 @@
    "type": "file",
    "file": "30_Maps/Research Gaps.md",
    "x": 20,
-   "y": 960,
+   "y": 1160,
    "width": 300,
    "height": 70,
    "color": "1"
@@ -277,6 +277,42 @@
    "file": "20_Concepts/Feature Normalisation.md",
    "x": 40,
    "y": 540,
+   "width": 260,
+   "height": 60
+  },
+  {
+   "id": "p-prata-2024",
+   "type": "file",
+   "file": "10_Papers/2026-12-04_prata_lob-based-deep-learning-benchmark.md",
+   "x": 460,
+   "y": 760,
+   "width": 260,
+   "height": 90
+  },
+  {
+   "id": "c-lobcast",
+   "type": "file",
+   "file": "20_Concepts/LOBCAST.md",
+   "x": 460,
+   "y": 880,
+   "width": 260,
+   "height": 60
+  },
+  {
+   "id": "c-backtest",
+   "type": "file",
+   "file": "20_Concepts/Backtesting.md",
+   "x": 460,
+   "y": 980,
+   "width": 260,
+   "height": 60
+  },
+  {
+   "id": "c-attn",
+   "type": "file",
+   "file": "20_Concepts/Attention Mechanism.md",
+   "x": -380,
+   "y": 940,
    "width": 260,
    "height": 60
   }
@@ -642,6 +678,99 @@
    "id": "e-moc-tl-c-norm",
    "fromNode": "moc-tl",
    "toNode": "c-norm"
+  },
+  {
+   "id": "e-p-prata-2024-c-lobcast",
+   "fromNode": "p-prata-2024",
+   "toNode": "c-lobcast",
+   "label": "introduces"
+  },
+  {
+   "id": "e-p-prata-2024-c-fi",
+   "fromNode": "p-prata-2024",
+   "toNode": "c-fi",
+   "label": "evaluates on"
+  },
+  {
+   "id": "e-p-prata-2024-c-lobster",
+   "fromNode": "p-prata-2024",
+   "toNode": "c-lobster",
+   "label": "evaluates on"
+  },
+  {
+   "id": "e-p-prata-2024-c-deeplob",
+   "fromNode": "p-prata-2024",
+   "toNode": "c-deeplob",
+   "label": "re-evaluates"
+  },
+  {
+   "id": "e-p-prata-2024-c-attn",
+   "fromNode": "p-prata-2024",
+   "toNode": "c-attn",
+   "label": "finds top models use"
+  },
+  {
+   "id": "e-p-prata-2024-c-labels",
+   "fromNode": "p-prata-2024",
+   "toNode": "c-labels",
+   "label": "uses FI-2010 labels"
+  },
+  {
+   "id": "e-p-prata-2024-c-ns",
+   "fromNode": "p-prata-2024",
+   "toNode": "c-ns",
+   "label": "compares calm vs volatile"
+  },
+  {
+   "id": "e-p-prata-2024-c-tl",
+   "fromNode": "p-prata-2024",
+   "toNode": "c-tl",
+   "label": "tests transfer of model rankings"
+  },
+  {
+   "id": "e-p-prata-2024-c-backtest",
+   "fromNode": "p-prata-2024",
+   "toNode": "c-backtest",
+   "label": "uses"
+  },
+  {
+   "id": "e-p-prata-2024-p-ntakaris-2018",
+   "fromNode": "p-prata-2024",
+   "toNode": "p-ntakaris-2018",
+   "label": "re-benchmarks"
+  },
+  {
+   "id": "e-p-prata-2024-p-zhang-2019",
+   "fromNode": "p-prata-2024",
+   "toNode": "p-zhang-2019",
+   "label": "reproduces (71.4 vs 78.9 F1)"
+  },
+  {
+   "id": "e-c-lobcast-c-lobster",
+   "fromNode": "c-lobcast",
+   "toNode": "c-lobster",
+   "label": "builds datasets from"
+  },
+  {
+   "id": "e-c-backtest-c-mid",
+   "fromNode": "c-backtest",
+   "toNode": "c-mid",
+   "label": "evaluates economically"
+  },
+  {
+   "id": "e-moc-data-c-lobcast",
+   "fromNode": "moc-data",
+   "toNode": "c-lobcast"
+  },
+  {
+   "id": "e-moc-data-c-backtest",
+   "fromNode": "moc-data",
+   "toNode": "c-backtest"
+  },
+  {
+   "id": "e-moc-lob-c-attn",
+   "fromNode": "moc-lob",
+   "toNode": "c-attn"
   }
  ]
 }

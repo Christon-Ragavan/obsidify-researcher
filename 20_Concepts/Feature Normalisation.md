@@ -15,6 +15,7 @@ LOB prices and volumes live on very different scales across stocks and over time
 - [[2026-12-03_ntakaris_benchmark-dataset-mid-price-forecasting]]: releases [[FI-2010]] in z-score, min-max and decimal-precision versions. Switching from raw to z-score lifts the RBF baseline's F1 at k=5 from 0.327 to 0.459. Doesn't say whether statistics are past-only.
 - [[2026-12-02_zhang_deeplob]]: z-scores each stock with the mean and standard deviation of its own previous 5 days. Not ablated.
 - [[2026-12-01_sirignano_universal-features-of-price-formation]]: reports that normalisation did not help the universal model.
+- [[2026-12-04_prata_lob-based-deep-learning-benchmark]]: z-score normalises its LOBSTER datasets (statistics window not checked); finds raw LOB features worked better than the stationary features CNNLSTM's authors recommended.
 
 ## Related concepts
 [[Domain Adaptation]] · [[Non-Stationarity]] · [[Handcrafted LOB Features]] · [[FI-2010]]
