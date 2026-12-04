@@ -12,12 +12,14 @@ tags: [map]
 - [[Mid-Price Labelling]]
 - [[Handcrafted LOB Features]]
 - [[Feature Normalisation]]
+- [[Backtesting]]
 
 ## Models
 - [[LSTM]]
 - [[Universal Model]]
 - [[DeepLOB]]
 - [[Convolutional Neural Network]]
+- [[Attention Mechanism]]
 
 ## Papers
 <!-- Agent adds papers here, grouped by approach (CNN/LSTM, transformers, ...) -->
@@ -29,5 +31,7 @@ tags: [map]
 
 ### Convolutional + recurrent (CNN-LSTM)
 - 📚 [[2026-12-02_zhang_deeplob]]: Zhang, Zohren & Roberts (2019). DeepLOB: CNN + Inception + LSTM on raw 10-level snapshots; state of the art on FI-2010, stable on a year of LSE data, transfers to 5 unseen stocks.
+### Benchmarks & reproductions (many architectures)
+- 📚 [[2026-12-04_prata_lob-based-deep-learning-benchmark]]: Prata et al. (2024). [[LOBCAST]] re-runs 15 deep models (MLP to attention models). FI-2010 F1 41–83; on new Nasdaq data all fall to ≈ 48–61. Five of the six best FI-2010 models use [[Attention Mechanism|attention]].
 
 Back to [[_Index]]
