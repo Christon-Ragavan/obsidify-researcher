@@ -14,5 +14,7 @@ Convolution layers are the usual feature extractor in front of a sequence model 
 ## Papers
 - [[2026-12-02_zhang_deeplob]]: 1×2 and 1×10 filters combine price-volume pairs, then bid and ask sides, then all 10 levels; an Inception module adds several time scales. No pooling outside Inception, because pooling caused under-fitting.
 
+- [[2026-12-05_wallbridge_transformers-for-limit-order-books]]: in [[TransLOB]], 5 one-dimensional *dilated causal* convolutions (14 filters, kernel 2, dilations 1, 2, 4, 8, 16) run over time, not over price levels. They cover the whole 100-step window before the Transformer.
+
 ## Related concepts
-[[DeepLOB]] · [[LSTM]] · [[Limit Order Book]]
+[[DeepLOB]] · [[TransLOB]] · [[LSTM]] · [[Limit Order Book]]

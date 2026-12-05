@@ -20,6 +20,7 @@ tags: [map]
 - [[DeepLOB]]
 - [[Convolutional Neural Network]]
 - [[Attention Mechanism]]
+- [[TransLOB]]
 
 ## Papers
 <!-- Agent adds papers here, grouped by approach (CNN/LSTM, transformers, ...) -->
@@ -31,6 +32,9 @@ tags: [map]
 
 ### Convolutional + recurrent (CNN-LSTM)
 - 📚 [[2026-12-02_zhang_deeplob]]: Zhang, Zohren & Roberts (2019). DeepLOB: CNN + Inception + LSTM on raw 10-level snapshots; state of the art on FI-2010, stable on a year of LSE data, transfers to 5 unseen stocks.
+### Transformers
+- 📚 [[2026-12-05_wallbridge_transformers-for-limit-order-books]]: Wallbridge (2020). [[TransLOB]]: dilated causal convolutions + a 2-block causal Transformer on raw FI-2010 snapshots. Reports F1 88.7 / 80.7 / 88.2 at k = 10 / 20 / 50 (vs DeepLOB 83.4 / 72.8 / 80.4), but [[LOBCAST]] reproduces only 59.4. Calls for self-supervised pre-training.
+
 ### Benchmarks & reproductions (many architectures)
 - 📚 [[2026-12-04_prata_lob-based-deep-learning-benchmark]]: Prata et al. (2024). [[LOBCAST]] re-runs 15 deep models (MLP to attention models). FI-2010 F1 41–83; on new Nasdaq data all fall to ≈ 48–61. Five of the six best FI-2010 models use [[Attention Mechanism|attention]].
 
