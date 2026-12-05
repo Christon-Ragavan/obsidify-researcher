@@ -13,6 +13,7 @@ A possible route to LOB foundation models: pre-train on many assets, then fine-t
 
 ## Papers
 - [[2026-12-01_sirignano_universal-features-of-price-formation]]: the "pool many assets, train one big model" idea behind LOB foundation models, tested in 2018 without a fine-tuning step.
+- [[2026-12-05_wallbridge_transformers-for-limit-order-books]]: an early call (2020) for LOB models to "implement self-supervision as pretraining", made after a from-scratch Transformer overfit FI-2010. Not tested in the paper.
 
 ## Related concepts
-[[Transfer Learning]] · [[Universal Model]]
+[[Transfer Learning]] · [[Universal Model]] · [[Self-Supervised Learning]] · [[TransLOB]]

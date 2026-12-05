@@ -16,6 +16,7 @@ Accuracy numbers are only comparable when labels match. Changing k, the smoothin
 - [[2026-12-02_zhang_deeplob]]: smoothed 3-class labels with horizons k = 10–100 events, and two different smoothing formulas for FI-2010 and LSE. α is not reported.
 - [[2026-12-03_ntakaris_benchmark-dataset-mid-price-forecasting]]: defines the FI-2010 labels: change from the current mid-price to the mean of the next k mid-prices, k = 1, 2, 3, 5, 10, one fixed threshold of 0.002 for all stocks. 💭 Agent reading (unconfirmed): each FI-2010 sample covers 10 events, so these k may correspond to DeepLOB's k = 10–100 raw events, and DeepLOB's unreported α may be this 0.002.
 - [[2026-12-04_prata_lob-based-deep-learning-benchmark]]: reuses the FI-2010 formula on LOBSTER data (k = 1, 2, 3, 5, 10). The authors argue a fixed θ pushes low-return stocks to "stable" and suggest per-stock or adaptive thresholds; class-balancing thresholds didn't clearly help.
+- [[2026-12-05_wallbridge_transformers-for-limit-order-books]]: FI-2010 smoothed labels with α = 0.002, horizons k = 10, 20, 50, 100. 💭 Recall equals accuracy at every horizon, which suggests support-weighted metrics, so class imbalance across horizons affects the reported F1 (agent inference).
 
 ## Related concepts
 [[Mid-Price Prediction]] · [[FI-2010]] · [[DeepLOB]] · [[Walk-Forward Validation]] · [[LOBCAST]]

@@ -14,6 +14,7 @@ It is the closest thing to a shared experimental harness in the field. Its main 
 
 ## Papers
 - [[2026-12-04_prata_lob-based-deep-learning-benchmark]]: introduces it. 15 models reach F1 ≈ 41–83 on FI-2010 but only ≈ 48–61 on LOB-2021/2022.
+- [[2026-12-05_wallbridge_transformers-for-limit-order-books]]: [[TransLOB]]'s original paper reports FI-2010 F1 up to 91.6; LOBCAST's re-run gets 59.4 ± 2.6, one of the largest reproduction gaps of the 15 models.
 
 ## Related concepts
-[[FI-2010]] · [[LOBSTER]] · [[DeepLOB]] · [[Backtesting]] · [[Mid-Price Labelling]] · [[Walk-Forward Validation]]
+[[TransLOB]] · [[FI-2010]] · [[LOBSTER]] · [[DeepLOB]] · [[Backtesting]] · [[Mid-Price Labelling]] · [[Walk-Forward Validation]]

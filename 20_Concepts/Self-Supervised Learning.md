@@ -1,0 +1,18 @@
+---
+type: concept
+aliases: [self-supervision, self-supervised pretraining, SSL, unsupervised pre-training]
+tags: [concept, method]
+---
+# Self-Supervised Learning
+
+## Definition
+Learning representations from unlabelled data by solving a pretext task built from the data itself. Examples are predicting the next event or a masked part of a sequence (autoregressive or masked modelling), or telling augmented views of the same sample apart (contrastive learning). The learned model is then fine-tuned or probed on the labelled target task.
+
+## Why it matters for LOB / transfer learning
+LOB data is plentiful, but labels (and the label choices in [[Mid-Price Labelling]]) are task-specific. Self-supervision lets a model use years of multi-asset message data without committing to one horizon or threshold. It is the usual pre-training step behind LOB foundation models, so for this thesis it is the main route from "train per benchmark" to "pre-train once, transfer to new assets, markets and regimes".
+
+## Papers
+- [[2026-12-05_wallbridge_transformers-for-limit-order-books]]: doesn't use it, but argues that the next generation of financial time-series models "should implement self-supervision as pretraining", after its from-scratch Transformer proved sensitive to initialisation and prone to overfitting on [[FI-2010]].
+
+## Related concepts
+[[Pre-training and Fine-tuning]] · [[Transfer Learning]] · [[Attention Mechanism]] · [[TransLOB]] · [[Universal Model]]

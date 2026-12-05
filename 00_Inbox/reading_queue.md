@@ -11,5 +11,5 @@ Before writing a note, the agent checks each item's details (authors, year, link
 - [x] Zhang, Zohren & Roberts (2019), *DeepLOB: Deep convolutional neural networks for limit order books*
 - [x] Ntakaris et al. (2018), *Benchmark dataset for mid-price forecasting of limit order book data with machine learning methods* (FI-2010)
 - [x] Prata et al. (2024), *LOB-based deep learning models for stock price trend prediction: a benchmark study* (LOBCAST)
-- [ ] Wallbridge (2020), *Transformers for limit order books* (TransLOB)
+- [x] Wallbridge (2020), *Transformers for limit order books* (TransLOB)
 - [ ] Cont, Kukanov & Stoikov (2014), *The price impact of order book events* (order flow imbalance)

@@ -36,5 +36,6 @@ tags: [map]
 | [[2026-12-02_zhang_deeplob\|Zhang et al. 2019 (DeepLOB)]] | [[FI-2010]] · [[London Stock Exchange]] | 5 Nordic stocks · 10 FTSE stocks | 2010 (10 days) · 2017 | cross-stock on LSE (5 → 5 unseen), same period |
 | [[2026-12-03_ntakaris_benchmark-dataset-mid-price-forecasting\|Ntakaris et al. 2018 (FI-2010)]] | [[FI-2010]] ([[Nasdaq Nordic]]) | 5 Helsinki stocks | 1–14 June 2010 | next-day only (anchored folds); no cross-stock |
 | [[2026-12-04_prata_lob-based-deep-learning-benchmark\|Prata et al. 2024 (LOBCAST)]] | [[FI-2010]] · [[LOBSTER]] (LOB-2021, LOB-2022) | 5 Nordic · 6 Nasdaq stocks (pooled) | 2010 · Jul 2021 · Feb 2022 | cross-dataset by retraining (architecture ranking, not weights); no cross-stock, no 2021 → 2022 test |
+| [[2026-12-05_wallbridge_transformers-for-limit-order-books\|Wallbridge 2020 (TransLOB)]] | [[FI-2010]] ([[Nasdaq Nordic]]) | 5 Helsinki stocks (pooled) | June 2010 (train days 1–7, test 8–10) | none (in-domain only; generalisation left to future work) |
 
 Back to [[_Index]]
