@@ -378,6 +378,60 @@
    "y": 1080,
    "width": 260,
    "height": 60
+  },
+  {
+   "id": "p-sun-2026",
+   "type": "file",
+   "file": "10_Papers/2026-12-15_sun_passive-action-residual-flow-matching.md",
+   "x": 40,
+   "y": 740,
+   "width": 260,
+   "height": 90
+  },
+  {
+   "id": "c-peft",
+   "type": "file",
+   "file": "20_Concepts/Parameter-Efficient Fine-tuning.md",
+   "x": 40,
+   "y": 860,
+   "width": 260,
+   "height": 60
+  },
+  {
+   "id": "c-forget",
+   "type": "file",
+   "file": "20_Concepts/Catastrophic Forgetting.md",
+   "x": 40,
+   "y": 960,
+   "width": 260,
+   "height": 60
+  },
+  {
+   "id": "c-sim",
+   "type": "file",
+   "file": "20_Concepts/LOB Simulation.md",
+   "x": 40,
+   "y": 1060,
+   "width": 260,
+   "height": 60
+  },
+  {
+   "id": "c-flow",
+   "type": "file",
+   "file": "20_Concepts/Flow Matching.md",
+   "x": 40,
+   "y": 1160,
+   "width": 260,
+   "height": 60
+  },
+  {
+   "id": "c-abides",
+   "type": "file",
+   "file": "20_Concepts/ABIDES.md",
+   "x": 460,
+   "y": 1180,
+   "width": 260,
+   "height": 60
   }
  ],
  "edges": [
@@ -1009,6 +1063,103 @@
    "id": "e-moc-data-c-taq",
    "fromNode": "moc-data",
    "toNode": "c-taq"
+  },
+  {
+   "id": "e-p-sun-2026-c-pt",
+   "fromNode": "p-sun-2026",
+   "toNode": "c-pt",
+   "label": "extends (pre-train → adapt)"
+  },
+  {
+   "id": "e-p-sun-2026-c-peft",
+   "fromNode": "p-sun-2026",
+   "toNode": "c-peft",
+   "label": "uses (frozen generator + gated adapter)"
+  },
+  {
+   "id": "e-p-sun-2026-c-forget",
+   "fromNode": "p-sun-2026",
+   "toNode": "c-forget",
+   "label": "measures (no-action drift)"
+  },
+  {
+   "id": "e-p-sun-2026-c-sim",
+   "fromNode": "p-sun-2026",
+   "toNode": "c-sim",
+   "label": "extends"
+  },
+  {
+   "id": "e-p-sun-2026-c-flow",
+   "fromNode": "p-sun-2026",
+   "toNode": "c-flow",
+   "label": "uses"
+  },
+  {
+   "id": "e-p-sun-2026-c-abides",
+   "fromNode": "p-sun-2026",
+   "toNode": "c-abides",
+   "label": "evaluates on"
+  },
+  {
+   "id": "e-p-sun-2026-c-fi",
+   "fromNode": "p-sun-2026",
+   "toNode": "c-fi",
+   "label": "evaluates on (diagnostic)"
+  },
+  {
+   "id": "e-p-sun-2026-c-impact",
+   "fromNode": "p-sun-2026",
+   "toNode": "c-impact",
+   "label": "learns response like"
+  },
+  {
+   "id": "e-c-peft-c-pt",
+   "fromNode": "c-peft",
+   "toNode": "c-pt",
+   "label": "a type of"
+  },
+  {
+   "id": "e-c-forget-c-pt",
+   "fromNode": "c-forget",
+   "toNode": "c-pt",
+   "label": "risk of"
+  },
+  {
+   "id": "e-c-flow-c-sim",
+   "fromNode": "c-flow",
+   "toNode": "c-sim",
+   "label": "used for"
+  },
+  {
+   "id": "e-c-abides-c-sim",
+   "fromNode": "c-abides",
+   "toNode": "c-sim",
+   "label": "a type of"
+  },
+  {
+   "id": "e-moc-tl-c-peft",
+   "fromNode": "moc-tl",
+   "toNode": "c-peft"
+  },
+  {
+   "id": "e-moc-tl-c-forget",
+   "fromNode": "moc-tl",
+   "toNode": "c-forget"
+  },
+  {
+   "id": "e-moc-lob-c-sim",
+   "fromNode": "moc-lob",
+   "toNode": "c-sim"
+  },
+  {
+   "id": "e-moc-lob-c-flow",
+   "fromNode": "moc-lob",
+   "toNode": "c-flow"
+  },
+  {
+   "id": "e-moc-data-c-abides",
+   "fromNode": "moc-data",
+   "toNode": "c-abides"
   }
  ]
 }

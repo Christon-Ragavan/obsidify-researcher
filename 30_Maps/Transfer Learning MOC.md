@@ -12,12 +12,15 @@ tags: [map]
 - [[Universal Model]]
 - [[Feature Normalisation]] (per-asset scaling as the simplest adaptation)
 - [[Order Flow Imbalance]] (depth-scaled, a candidate stock-invariant feature)
+- [[Parameter-Efficient Fine-tuning]] (frozen backbone + small adapter)
+- [[Catastrophic Forgetting]] (source drift after adaptation)
 
 ## Transfer settings in LOB research
 - Cross-asset (stock → stock)
 - Cross-market / cross-exchange
 - Cross-regime (calm → volatile, year → year)
 - Cross-asset-class (equities ↔ futures ↔ crypto)
+- New task on a pre-trained model (e.g. new actions in a simulator)
 
 ## Papers
 <!-- Agent adds papers here, grouped by transfer setting -->
@@ -31,6 +34,9 @@ tags: [map]
 
 ### Pre-training (proposed, not yet tested in the brain)
 - 📚 [[2026-12-05_wallbridge_transformers-for-limit-order-books]]: Wallbridge (2020). A from-scratch LOB Transformer that overfits FI-2010 and is sensitive to initialisation. The paper argues models "should implement self-supervision as pretraining". No transfer test: the "before" picture for a pre-training chapter.
+
+### Pre-train → adapt (frozen backbone vs full update)
+- 🆕 [[2026-12-15_sun_passive-action-residual-flow-matching]]: Sun, Ren & Cao (2026, abstract only). A pre-trained flow-matching LOB simulator adapted to 4 unseen market-order sizes in [[ABIDES]]. Adapter-only: MAE 0.4788, zero drift on no-action behaviour; full update of a joint model: MAE 0.4707, drift 0.3236. Reports target gain *and* source drift.
 
 ### Cross-regime / cross-time
 - 📚 [[2026-12-06_cont_price-impact-of-order-book-events]]: intraday regime shift. Price impact is ~5× higher at the open than at the close, and conditioning on depth explains it: adaptation by an observable covariate.

@@ -10,6 +10,8 @@ tags: [map]
 - LOB-2021 / LOB-2022 (Nasdaq via LOBSTER, defined in [[LOBCAST]], not released)
 - [[London Stock Exchange]] (proprietary)
 - [[NYSE TAQ]] (US consolidated trades and best quotes, Level I)
+- [[ABIDES]] (agent-based market simulator; paired counterfactuals)
+- LOBench (snapshots used by [[2026-12-15_sun_passive-action-residual-flow-matching|PAR-FM]]; no note yet, details not checked)
 
 ## Venues
 - [[Nasdaq Nordic]] (source of FI-2010)
@@ -40,5 +42,6 @@ tags: [map]
 | [[2026-12-04_prata_lob-based-deep-learning-benchmark\|Prata et al. 2024 (LOBCAST)]] | [[FI-2010]] · [[LOBSTER]] (LOB-2021, LOB-2022) | 5 Nordic · 6 Nasdaq stocks (pooled) | 2010 · Jul 2021 · Feb 2022 | cross-dataset by retraining (architecture ranking, not weights); no cross-stock, no 2021 → 2022 test |
 | [[2026-12-05_wallbridge_transformers-for-limit-order-books\|Wallbridge 2020 (TransLOB)]] | [[FI-2010]] ([[Nasdaq Nordic]]) | 5 Helsinki stocks (pooled) | June 2010 (train days 1–7, test 8–10) | none (in-domain only; generalisation left to future work) |
 | [[2026-12-06_cont_price-impact-of-order-book-events\|Cont, Kukanov & Stoikov 2014 (OFI)]] | [[NYSE TAQ]] (Level I, NBBO) | 50 random S&P 500 stocks | April 2010 (21 days) | none as such: per-stock regressions, same form across stocks; no pooling, no out-of-sample test |
+| [[2026-12-15_sun_passive-action-residual-flow-matching\|Sun et al. 2026 (PAR-FM)]] | [[ABIDES]] (simulated) · LOBench-derived snapshots · [[FI-2010]] | not stated in abstract | not stated | new task (4 unseen order sizes) inside the simulator; real data only as diagnostics; no cross-asset |
 
 Back to [[_Index]]
