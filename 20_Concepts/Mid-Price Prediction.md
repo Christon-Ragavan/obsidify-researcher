@@ -16,6 +16,7 @@ The standard task in LOB deep learning. Results depend heavily on label definiti
 - [[2026-12-02_zhang_deeplob]]: three-class (up / stationary / down) on smoothed mid-prices, horizons k = 10–100 events. See [[Mid-Price Labelling]].
 - [[2026-12-03_ntakaris_benchmark-dataset-mid-price-forecasting]]: sets up the task as a public benchmark ([[FI-2010]]): 3 classes, F1 as the headline metric because the stationary class dominates at short horizons.
 - [[2026-12-06_cont_price-impact-of-order-book-events]]: not a forecast. Concurrent [[Order Flow Imbalance]] explains 65% of 10-second mid-price changes, which suggests that predicting the mid-price is largely predicting the next interval's order flow.
+- [[2026-12-16_zhang_relative-order-book-mid-price-forecasting]]: probabilistic three-state forecasting scored by NLL and calibration, not F1 alone. Finds most of the skill is in predicting *whether* the mid moves (activity), not *which way*.
 
 ## Related concepts
-[[Limit Order Book]] · [[Non-Stationarity]] · [[Mid-Price Labelling]] · [[DeepLOB]] · [[Order Flow Imbalance]]
+[[Limit Order Book]] · [[Non-Stationarity]] · [[Mid-Price Labelling]] · [[DeepLOB]] · [[Order Flow Imbalance]] · [[Probabilistic Forecasting]] · [[RelaLOB]]

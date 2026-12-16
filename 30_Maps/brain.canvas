@@ -17,7 +17,7 @@
    "x": -420,
    "y": -120,
    "width": 340,
-   "height": 1700,
+   "height": 1900,
    "color": "4"
   },
   {
@@ -27,7 +27,7 @@
    "x": 0,
    "y": -120,
    "width": 340,
-   "height": 1700,
+   "height": 1900,
    "color": "5"
   },
   {
@@ -37,7 +37,7 @@
    "x": 420,
    "y": -120,
    "width": 340,
-   "height": 1700,
+   "height": 1900,
    "color": "3"
   },
   {
@@ -147,7 +147,7 @@
    "type": "file",
    "file": "30_Maps/Research Gaps.md",
    "x": 20,
-   "y": 1620,
+   "y": 1820,
    "width": 300,
    "height": 70,
    "color": "1"
@@ -430,6 +430,42 @@
    "file": "20_Concepts/ABIDES.md",
    "x": 460,
    "y": 1180,
+   "width": 260,
+   "height": 60
+  },
+  {
+   "id": "p-zhang-2026",
+   "type": "file",
+   "file": "10_Papers/2026-12-16_zhang_relative-order-book-mid-price-forecasting.md",
+   "x": 40,
+   "y": 1260,
+   "width": 260,
+   "height": 90
+  },
+  {
+   "id": "c-relalob",
+   "type": "file",
+   "file": "20_Concepts/RelaLOB.md",
+   "x": -380,
+   "y": 1580,
+   "width": 260,
+   "height": 60
+  },
+  {
+   "id": "c-prob",
+   "type": "file",
+   "file": "20_Concepts/Probabilistic Forecasting.md",
+   "x": -380,
+   "y": 1680,
+   "width": 260,
+   "height": 60
+  },
+  {
+   "id": "c-sse",
+   "type": "file",
+   "file": "20_Concepts/Shanghai Stock Exchange.md",
+   "x": 460,
+   "y": 1280,
    "width": 260,
    "height": 60
   }
@@ -1160,6 +1196,105 @@
    "id": "e-moc-data-c-abides",
    "fromNode": "moc-data",
    "toNode": "c-abides"
+  },
+  {
+   "id": "e-p-zhang-2026-c-relalob",
+   "fromNode": "p-zhang-2026",
+   "toNode": "c-relalob",
+   "label": "introduces"
+  },
+  {
+   "id": "e-p-zhang-2026-c-norm",
+   "fromNode": "p-zhang-2026",
+   "toNode": "c-norm",
+   "label": "ablates (relative vs z-score)"
+  },
+  {
+   "id": "e-p-zhang-2026-c-prob",
+   "fromNode": "p-zhang-2026",
+   "toNode": "c-prob",
+   "label": "uses"
+  },
+  {
+   "id": "e-p-zhang-2026-c-um",
+   "fromNode": "p-zhang-2026",
+   "toNode": "c-um",
+   "label": "evaluates on unseen stocks"
+  },
+  {
+   "id": "e-p-zhang-2026-c-mid",
+   "fromNode": "p-zhang-2026",
+   "toNode": "c-mid",
+   "label": "extends"
+  },
+  {
+   "id": "e-p-zhang-2026-c-labels",
+   "fromNode": "p-zhang-2026",
+   "toNode": "c-labels",
+   "label": "exposes horizon mismatch"
+  },
+  {
+   "id": "e-p-zhang-2026-c-sse",
+   "fromNode": "p-zhang-2026",
+   "toNode": "c-sse",
+   "label": "evaluates on"
+  },
+  {
+   "id": "e-p-zhang-2026-c-lobster",
+   "fromNode": "p-zhang-2026",
+   "toNode": "c-lobster",
+   "label": "evaluates on"
+  },
+  {
+   "id": "e-p-zhang-2026-c-da",
+   "fromNode": "p-zhang-2026",
+   "toNode": "c-da",
+   "label": "invariance by construction"
+  },
+  {
+   "id": "e-p-zhang-2026-c-deeplob",
+   "fromNode": "p-zhang-2026",
+   "toNode": "c-deeplob",
+   "label": "compares with"
+  },
+  {
+   "id": "e-p-zhang-2026-c-ofi",
+   "fromNode": "p-zhang-2026",
+   "toNode": "c-ofi",
+   "label": "uses as baseline"
+  },
+  {
+   "id": "e-p-zhang-2026-p-zhang-2019",
+   "fromNode": "p-zhang-2026",
+   "toNode": "p-zhang-2019",
+   "label": "contrasts normalisation with"
+  },
+  {
+   "id": "e-c-relalob-c-attn",
+   "fromNode": "c-relalob",
+   "toNode": "c-attn",
+   "label": "uses"
+  },
+  {
+   "id": "e-c-relalob-c-norm",
+   "fromNode": "c-relalob",
+   "toNode": "c-norm",
+   "label": "replaces z-score with"
+  },
+  {
+   "id": "e-moc-lob-c-relalob",
+   "fromNode": "moc-lob",
+   "toNode": "c-relalob"
+  },
+  {
+   "id": "e-moc-lob-c-prob",
+   "fromNode": "moc-lob",
+   "toNode": "c-prob"
+  },
+  {
+   "id": "e-moc-data-c-sse",
+   "fromNode": "moc-data",
+   "toNode": "c-sse"
   }
  ]
 }

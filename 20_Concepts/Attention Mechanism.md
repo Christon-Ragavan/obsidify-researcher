@@ -15,6 +15,7 @@ Attention is the dominant design choice in recent LOB models, and it underpins t
 - [[2026-12-04_prata_lob-based-deep-learning-benchmark]]: five of the six best models on FI-2010 use attention (e.g. BinCTABL, DLA, AxialLOB, DeepLOBAtt). On LOB-2021/2022 all models fall within ≈ 48–61 F1.
 
 - [[2026-12-05_wallbridge_transformers-for-limit-order-books]]: [[TransLOB]], a small causal Transformer (2 shared-weight blocks, 3 heads, d = 15) after dilated convolutions. Reports FI-2010 F1 88.7 at k = 10. Most attention goes to the most recent time steps.
+- [[2026-12-16_zhang_relative-order-book-mid-price-forecasting]]: [[RelaLOB]] uses window attention over the last 200 book states plus a separate bid-ask branch.
 
 ## Related concepts
-[[TransLOB]] · [[Self-Supervised Learning]] · [[DeepLOB]] · [[LSTM]] · [[Convolutional Neural Network]] · [[Pre-training and Fine-tuning]] · [[LOBCAST]]
+[[TransLOB]] · [[Self-Supervised Learning]] · [[DeepLOB]] · [[LSTM]] · [[Convolutional Neural Network]] · [[Pre-training and Fine-tuning]] · [[LOBCAST]] · [[RelaLOB]]

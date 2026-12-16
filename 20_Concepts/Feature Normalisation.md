@@ -18,6 +18,7 @@ LOB prices and volumes live on very different scales across stocks and over time
 - [[2026-12-04_prata_lob-based-deep-learning-benchmark]]: z-score normalises its LOBSTER datasets (statistics window not checked); finds raw LOB features worked better than the stationary features CNNLSTM's authors recommended.
 - [[2026-12-05_wallbridge_transformers-for-limit-order-books]]: z-scores with the previous day's mean and standard deviation (past-only, per day). Not ablated.
 - [[2026-12-06_cont_price-impact-of-order-book-events]]: suggests a mechanism-based normalisation. Price impact scales as 1 / depth (λ̂ = 0.98), so dividing order flow by average depth puts stocks on a common impact scale.
+- [[2026-12-16_zhang_relative-order-book-mid-price-forecasting]]: the first clean normalisation ablation on a held-out-stock split. Spread-relative coordinates ([[RelaLOB]]) beat training-set z-scores by ΔNLL −0.0176 on new dates but −0.0352 on **non-training stocks** (macro-F1 +1.23 vs +2.99 points), and beat adaptive normalisation (SafeBiN) too. Numbers from a secondary summary, not yet checked against the PDF.
 
 ## Related concepts
-[[Domain Adaptation]] · [[Non-Stationarity]] · [[Handcrafted LOB Features]] · [[FI-2010]] · [[Order Flow Imbalance]]
+[[Domain Adaptation]] · [[Non-Stationarity]] · [[Handcrafted LOB Features]] · [[FI-2010]] · [[Order Flow Imbalance]] · [[RelaLOB]]
