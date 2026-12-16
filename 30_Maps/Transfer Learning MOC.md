@@ -14,6 +14,7 @@ tags: [map]
 - [[Order Flow Imbalance]] (depth-scaled, a candidate stock-invariant feature)
 - [[Parameter-Efficient Fine-tuning]] (frozen backbone + small adapter)
 - [[Catastrophic Forgetting]] (source drift after adaptation)
+- [[RelaLOB]] (spread-relative inputs: cross-stock invariance by construction)
 
 ## Transfer settings in LOB research
 - Cross-asset (stock → stock)
@@ -28,6 +29,7 @@ tags: [map]
 - 📚 [[2026-12-01_sirignano_universal-features-of-price-formation]]: Sirignano & Cont (2019). Pooled model beats stock-specific models on 25/25 unseen stocks (+1.45% accuracy). Zero-shot, no fine-tuning.
 - 📚 [[2026-12-02_zhang_deeplob]]: Zhang, Zohren & Roberts (2019). DeepLOB trained on 5 LSE stocks, tested on 5 unseen ones: accuracy drops by 1.55 / 0.49 / 0.06 points at k = 20 / 50 / 100. No target-trained baseline.
 - 📚 [[2026-12-06_cont_price-impact-of-order-book-events]]: Cont, Kukanov & Stoikov (2014). A linear precursor: the same OFI → price relation holds across 50 US stocks with slope ≈ c / depth (λ̂ = 0.98), but it is fitted per stock and ĉ varies. A shared form, not a shared parameter. Pooled zero-shot use never tested.
+- 🆕 [[2026-12-16_zhang_relative-order-book-mid-price-forecasting]]: Zhang, Fang & Yang (2026, secondary sources only). Trained on 10 SSE stocks, tested on 11 non-training stocks: spread-relative inputs beat z-scores by ΔNLL −0.0352 on unseen stocks vs −0.0176 on new dates of seen stocks. The first held-out-stock normalisation ablation in the brain. On Nasdaq, CSCO/INTC → PCLN/TSLA it falls behind comparators.
 
 ### Cross-market (by retraining: does the recipe transfer?)
 - 📚 [[2026-12-04_prata_lob-based-deep-learning-benchmark]]: Prata et al. (2024). 15 architectures retrained on Nasdaq 2021/2022 after FI-2010. FI-2010 rankings don't carry over: the F1 spread shrinks from ≈ 40 to ≈ 8 points and the top model loses ≈ 20 points. No weights are transferred.

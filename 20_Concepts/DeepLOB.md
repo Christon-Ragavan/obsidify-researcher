@@ -15,6 +15,7 @@ It is the standard baseline in LOB deep learning, and most new models report aga
 - [[2026-12-02_zhang_deeplob]]: introduces the model. State of the art on FI-2010 at the time; on unseen LSE stocks, accuracy drops by at most 1.55 points.
 - [[2026-12-04_prata_lob-based-deep-learning-benchmark]]: independent reproduction in [[LOBCAST]]. FI-2010 F1 71.4 vs 78.9 claimed; on new Nasdaq data 59.5 (LOB-2021, 4th) and 59.5 (LOB-2022, 1st). 1.31 ms inference.
 - [[2026-12-05_wallbridge_transformers-for-limit-order-books]]: used as the main baseline (F1 83.40 / 72.82 / 80.35 at k = 10 / 20 / 50, copied from the DeepLOB paper), which [[TransLOB]] reports beating at every horizon.
+- [[2026-12-16_zhang_relative-order-book-mid-price-forecasting]]: one of the baselines for [[RelaLOB]] on SSE and Nasdaq (scores not in the secondary summary).
 
 ## Related concepts
-[[TransLOB]] · [[Convolutional Neural Network]] · [[LSTM]] · [[Mid-Price Labelling]] · [[Universal Model]] · [[Transfer Learning]] · [[LOBCAST]] · [[Attention Mechanism]]
+[[TransLOB]] · [[Convolutional Neural Network]] · [[LSTM]] · [[Mid-Price Labelling]] · [[Universal Model]] · [[Transfer Learning]] · [[LOBCAST]] · [[Attention Mechanism]] · [[RelaLOB]]

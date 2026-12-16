@@ -11,6 +11,7 @@ tags: [map]
 - [[London Stock Exchange]] (proprietary)
 - [[NYSE TAQ]] (US consolidated trades and best quotes, Level I)
 - [[ABIDES]] (agent-based market simulator; paired counterfactuals)
+- [[Shanghai Stock Exchange]] Level-2 snapshots (3-second cadence, via the Juyuan vendor; proprietary)
 - LOBench (snapshots used by [[2026-12-15_sun_passive-action-residual-flow-matching|PAR-FM]]; no note yet, details not checked)
 
 ## Venues
@@ -18,6 +19,7 @@ tags: [map]
 - [[London Stock Exchange]]
 - US Nasdaq via [[LOBSTER]]
 - US consolidated tape (NBBO) via [[NYSE TAQ]]
+- [[Shanghai Stock Exchange]] (China A-shares, snapshot data)
 
 ## Protocol concepts
 - [[Walk-Forward Validation]]
@@ -25,6 +27,7 @@ tags: [map]
 - [[Mid-Price Labelling]]
 - [[Handcrafted LOB Features]]
 - [[Backtesting]]
+- [[Probabilistic Forecasting]] (NLL, Brier, calibration)
 
 ## Benchmarks
 <!-- Agent adds benchmark studies here -->
@@ -43,5 +46,6 @@ tags: [map]
 | [[2026-12-05_wallbridge_transformers-for-limit-order-books\|Wallbridge 2020 (TransLOB)]] | [[FI-2010]] ([[Nasdaq Nordic]]) | 5 Helsinki stocks (pooled) | June 2010 (train days 1–7, test 8–10) | none (in-domain only; generalisation left to future work) |
 | [[2026-12-06_cont_price-impact-of-order-book-events\|Cont, Kukanov & Stoikov 2014 (OFI)]] | [[NYSE TAQ]] (Level I, NBBO) | 50 random S&P 500 stocks | April 2010 (21 days) | none as such: per-stock regressions, same form across stocks; no pooling, no out-of-sample test |
 | [[2026-12-15_sun_passive-action-residual-flow-matching\|Sun et al. 2026 (PAR-FM)]] | [[ABIDES]] (simulated) · LOBench-derived snapshots · [[FI-2010]] | not stated in abstract | not stated | new task (4 unseen order sizes) inside the simulator; real data only as diagnostics; no cross-asset |
+| [[2026-12-16_zhang_relative-order-book-mid-price-forecasting\|Zhang, Fang & Yang 2026 (RelaLOB)]] | [[Shanghai Stock Exchange]] L2 snapshots · [[LOBSTER]] (Nasdaq) | 10 SSE training stocks + 11 non-training · CSCO, INTC → PCLN, TSLA | SSE 2022–2024 · Nasdaq Jan–Mar 2015 | **cross-stock (held-out stocks) and cross-time (new dates, frozen Q4 2024 test)**, reported separately; no cross-market weight transfer |
 
 Back to [[_Index]]
