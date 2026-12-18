@@ -17,6 +17,7 @@ tags: [paper, lob-simulation, flow-matching, adapter, fi-2010, abides]
 
 🆕 New paper, submitted 12 Dec 2026 (inside the 14-day window).
 ⚠️ **Abstract only.** arxiv.org (abstract and PDF) didn't load from here, so this note is built from the abstract and metadata as shown on an arXiv mirror (arcxiv.org). The mirror's page header lists three authors (Sun, Ren, Cao) but its metadata names only Zhipeng Cao, so check the author list on arXiv. No affiliations, method details, baselines or tables were reachable. Everything under "Method" and "Results" comes from the abstract.
+✅ **Checked on 18 Dec against arXiv's q-fin.TR listing (11–17 Dec):** the entry for 2612.19711 names all three authors, Ximan Sun, Yanhui Ren and Zhipeng Cao, so the author list above is right. The abstract page and PDF were still rate-limited, so `read_depth` stays `abstract`.
 
 ## TL;DR
 PAR-FM is a flow-matching LOB simulator split into two parts: a **passive** generator for the no-action market path and a gated **action residual** for how the market reacts to an agent's order. To support new order sizes, only the residual "adapter" is updated and the pre-trained passive part stays frozen.
