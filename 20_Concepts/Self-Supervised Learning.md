@@ -13,6 +13,7 @@ LOB data is plentiful, but labels (and the label choices in [[Mid-Price Labellin
 
 ## Papers
 - [[2026-12-05_wallbridge_transformers-for-limit-order-books]]: doesn't use it, but argues that the next generation of financial time-series models "should implement self-supervision as pretraining", after its from-scratch Transformer proved sensitive to initialisation and prone to overfitting on [[FI-2010]].
+- [[2026-12-19_pandey_tickssm-3-nested-multi-horizon-order-flow]]: pre-trains on raw trade streams with a marked temporal point-process loss, a latent-prediction (JEPA-style) loss, a clock-time summary loss and VICReg against collapse. No labels needed, so it can pool trades from four asset classes.
 
 ## Related concepts
-[[Pre-training and Fine-tuning]] · [[Transfer Learning]] · [[Attention Mechanism]] · [[TransLOB]] · [[Universal Model]]
+[[Pre-training and Fine-tuning]] · [[Transfer Learning]] · [[Attention Mechanism]] · [[TransLOB]] · [[Universal Model]] · [[TickSSM]]

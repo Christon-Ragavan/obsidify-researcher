@@ -17,7 +17,7 @@
    "x": -420,
    "y": -120,
    "width": 340,
-   "height": 1900,
+   "height": 2120,
    "color": "4"
   },
   {
@@ -27,7 +27,7 @@
    "x": 0,
    "y": -120,
    "width": 340,
-   "height": 1900,
+   "height": 2120,
    "color": "5"
   },
   {
@@ -37,7 +37,7 @@
    "x": 420,
    "y": -120,
    "width": 340,
-   "height": 1900,
+   "height": 2120,
    "color": "3"
   },
   {
@@ -147,7 +147,7 @@
    "type": "file",
    "file": "30_Maps/Research Gaps.md",
    "x": 20,
-   "y": 1820,
+   "y": 2040,
    "width": 300,
    "height": 70,
    "color": "1"
@@ -466,6 +466,43 @@
    "file": "20_Concepts/Shanghai Stock Exchange.md",
    "x": 460,
    "y": 1280,
+   "width": 260,
+   "height": 60
+  },
+  {
+   "id": "p-pandey-2026",
+   "type": "file",
+   "file": "10_Papers/2026-12-19_pandey_tickssm-3-nested-multi-horizon-order-flow.md",
+   "x": 40,
+   "y": 1380,
+   "width": 260,
+   "height": 90,
+   "color": "5"
+  },
+  {
+   "id": "c-tickssm",
+   "type": "file",
+   "file": "20_Concepts/TickSSM.md",
+   "x": 40,
+   "y": 1500,
+   "width": 260,
+   "height": 60
+  },
+  {
+   "id": "c-ssm",
+   "type": "file",
+   "file": "20_Concepts/State Space Model.md",
+   "x": -380,
+   "y": 1780,
+   "width": 260,
+   "height": 60
+  },
+  {
+   "id": "c-rv",
+   "type": "file",
+   "file": "20_Concepts/Realized Volatility.md",
+   "x": -380,
+   "y": 1880,
    "width": 260,
    "height": 60
   }
@@ -1295,6 +1332,105 @@
    "id": "e-moc-data-c-sse",
    "fromNode": "moc-data",
    "toNode": "c-sse"
+  },
+  {
+   "id": "e-p-pandey-2026-c-tickssm",
+   "fromNode": "p-pandey-2026",
+   "toNode": "c-tickssm",
+   "label": "introduces"
+  },
+  {
+   "id": "e-p-pandey-2026-c-pt",
+   "fromNode": "p-pandey-2026",
+   "toNode": "c-pt",
+   "label": "pre-trains across asset classes, then zero-shot"
+  },
+  {
+   "id": "e-p-pandey-2026-c-ssl",
+   "fromNode": "p-pandey-2026",
+   "toNode": "c-ssl",
+   "label": "uses"
+  },
+  {
+   "id": "e-p-pandey-2026-c-um",
+   "fromNode": "p-pandey-2026",
+   "toNode": "c-um",
+   "label": "pools crypto, equities, FX, gold"
+  },
+  {
+   "id": "e-p-pandey-2026-c-tl",
+   "fromNode": "p-pandey-2026",
+   "toNode": "c-tl",
+   "label": "transfers to unseen coin and venue"
+  },
+  {
+   "id": "e-p-pandey-2026-c-rv",
+   "fromNode": "p-pandey-2026",
+   "toNode": "c-rv",
+   "label": "forecasts"
+  },
+  {
+   "id": "e-p-pandey-2026-c-ofi",
+   "fromNode": "p-pandey-2026",
+   "toNode": "c-ofi",
+   "label": "forecasts"
+  },
+  {
+   "id": "e-p-pandey-2026-c-peft",
+   "fromNode": "p-pandey-2026",
+   "toNode": "c-peft",
+   "label": "frozen backbone + online adapter"
+  },
+  {
+   "id": "e-p-pandey-2026-c-ns",
+   "fromNode": "p-pandey-2026",
+   "toNode": "c-ns",
+   "label": "recalibrates online"
+  },
+  {
+   "id": "e-p-pandey-2026-c-hand",
+   "fromNode": "p-pandey-2026",
+   "toNode": "c-hand",
+   "label": "compares with (LightGBM-20)"
+  },
+  {
+   "id": "e-p-pandey-2026-c-lobster",
+   "fromNode": "p-pandey-2026",
+   "toNode": "c-lobster",
+   "label": "evaluates on"
+  },
+  {
+   "id": "e-p-pandey-2026-p-sirignano-2019",
+   "fromNode": "p-pandey-2026",
+   "toNode": "p-sirignano-2019",
+   "label": "extends pooling across asset classes"
+  },
+  {
+   "id": "e-p-pandey-2026-p-zhang-2026",
+   "fromNode": "p-pandey-2026",
+   "toNode": "p-zhang-2026",
+   "label": "agrees: activity transfers, direction doesn't"
+  },
+  {
+   "id": "e-c-tickssm-c-ssm",
+   "fromNode": "c-tickssm",
+   "toNode": "c-ssm",
+   "label": "uses"
+  },
+  {
+   "id": "e-moc-lob-c-ssm",
+   "fromNode": "moc-lob",
+   "toNode": "c-ssm"
+  },
+  {
+   "id": "e-moc-lob-c-rv",
+   "fromNode": "moc-lob",
+   "toNode": "c-rv"
+  },
+  {
+   "id": "e-moc-tl-c-tickssm",
+   "fromNode": "moc-tl",
+   "toNode": "c-tickssm"
   }
  ]
 }

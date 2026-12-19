@@ -17,6 +17,7 @@ It's the main reason LOB models degrade over time. In effect, transferring acros
 - [[2026-12-03_ntakaris_benchmark-dataset-mid-price-forecasting]]: drops auctions to avoid structural breaks and tests each fold on the next unseen day ([[Walk-Forward Validation]]), but the whole dataset spans only 10 days, so it can't show regime shift.
 - [[2026-12-04_prata_lob-based-deep-learning-benchmark]]: compares a calm (July 2021) and a volatile (Feb 2022) period on the same 6 stocks; scores are generally lower in 2022. Each period is trained and tested separately, so no cross-period transfer test. The easiest stock (CSCO) is the one the authors call most stationary.
 - [[2026-12-06_cont_price-impact-of-order-book-events]]: intraday seasonality. Price impact is ~5× higher at the open than at the close and ~2× its average near the open, and depth explains the pattern, so the shift can be corrected by conditioning on an observable.
+- [[2026-12-19_pandey_tickssm-3-nested-multi-horizon-order-flow]]: handles intraday drift by online output recalibration (frozen model, updates only after each horizon has elapsed, capped step size) instead of daily refitting. Over 60 days on an unseen coin, the never-refitted zero-shot model beats daily-refitted LightGBM on 38/60 days for 60 s volatility.
 
 ## Related concepts
-[[Domain Adaptation]] · [[Mid-Price Prediction]] · [[Walk-Forward Validation]] · [[Feature Normalisation]] · [[Price Impact]]
+[[Domain Adaptation]] · [[Mid-Price Prediction]] · [[Walk-Forward Validation]] · [[Feature Normalisation]] · [[Price Impact]] · [[Realized Volatility]]

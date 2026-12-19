@@ -17,6 +17,7 @@ tags: [map]
 - [[Price Impact]]
 - [[LOB Simulation]]
 - [[Probabilistic Forecasting]]
+- [[Realized Volatility]]
 
 ## Models
 - [[LSTM]]
@@ -27,6 +28,8 @@ tags: [map]
 - [[TransLOB]]
 - [[Flow Matching]] (generative)
 - [[RelaLOB]]
+- [[State Space Model]]
+- [[TickSSM]]
 
 ## Papers
 <!-- Agent adds papers here, grouped by approach (CNN/LSTM, transformers, ...) -->
@@ -46,6 +49,9 @@ tags: [map]
 
 ### Probabilistic forecasting & scale-invariant inputs
 - 🆕 [[2026-12-16_zhang_relative-order-book-mid-price-forecasting]]: Zhang, Fang & Yang (2026, secondary sources only). [[RelaLOB]]: spread-relative book coordinates + window attention + a bid-ask branch, three-state probabilities scored by NLL. Best NLL on SSE (0.8447 vs SimLOB 0.8531); skill is mostly in predicting *whether* the mid moves, not *which way*. An OFI–QI logit is competitive on large-tick Nasdaq stocks.
+
+### State-space foundation models (trade / order flow)
+- 🆕 [[2026-12-19_pandey_tickssm-3-nested-multi-horizon-order-flow]]: Pandey (2026). [[TickSSM]] 3: 6 continuous-time selective [[State Space Model|SSM]] blocks over raw trades, one nested head for volatility, count, return, OFI and jumps at 5 s – 15 min, plus a frozen-backbone online adapter. Beats its v2 on 19/20 targets; LightGBM on 20 engineered features still leads short-horizon volatility. No book depth.
 
 ### Generative models & simulators
 - 🆕 [[2026-12-15_sun_passive-action-residual-flow-matching]]: Sun, Ren & Cao (2026, abstract only). PAR-FM: a [[Flow Matching]] LOB simulator with a frozen passive (no-action) generator and a gated action residual, adapted to unseen market-order sizes. Simulation, not forecasting.

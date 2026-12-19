@@ -15,6 +15,7 @@ tags: [map]
 - [[Parameter-Efficient Fine-tuning]] (frozen backbone + small adapter)
 - [[Catastrophic Forgetting]] (source drift after adaptation)
 - [[RelaLOB]] (spread-relative inputs: cross-stock invariance by construction)
+- [[TickSSM]] (small pre-trained order-flow foundation model; public weights)
 
 ## Transfer settings in LOB research
 - Cross-asset (stock → stock)
@@ -39,6 +40,9 @@ tags: [map]
 
 ### Pre-train → adapt (frozen backbone vs full update)
 - 🆕 [[2026-12-15_sun_passive-action-residual-flow-matching]]: Sun, Ren & Cao (2026, abstract only). A pre-trained flow-matching LOB simulator adapted to 4 unseen market-order sizes in [[ABIDES]]. Adapter-only: MAE 0.4788, zero drift on no-action behaviour; full update of a joint model: MAE 0.4707, drift 0.3236. Reports target gain *and* source drift.
+
+### Cross-asset-class (pre-train once → zero-shot / frozen probe)
+- 🆕 [[2026-12-19_pandey_tickssm-3-nested-multi-horizon-order-flow]]: Pandey (2026). [[TickSSM]] 3 (3.54M) pre-trained self-supervised on trades from crypto futures, Nasdaq equities, FX and gold. Zero-shot 60 s volatility RankIC +0.809 on an unseen coin (60 days) and best on Polymarket (+0.418 vs LightGBM +0.350), but venue-fitted LightGBM/HAR lead on FX, gold and 2012 Nasdaq. Volatility transfers; return direction hardly does (≤ 0.07). Trades only, single seed.
 
 ### Cross-regime / cross-time
 - 📚 [[2026-12-06_cont_price-impact-of-order-book-events]]: intraday regime shift. Price impact is ~5× higher at the open than at the close, and conditioning on depth explains it: adaptation by an observable covariate.

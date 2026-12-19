@@ -15,6 +15,7 @@ It explains most short-horizon mid-price changes with a simple linear relation, 
 - [[2026-12-06_cont_price-impact-of-order-book-events]]: introduces OFI. Over 10-second intervals it explains 65% of mid-price variance on average across 50 US stocks (trade imbalance: 32%), with slope ≈ c / depth^λ, λ̂ = 0.98.
 - [[2026-12-03_ntakaris_benchmark-dataset-mid-price-forecasting]]: [[FI-2010]]'s 144 hand-crafted features contain no OFI.
 - [[2026-12-16_zhang_relative-order-book-mid-price-forecasting]]: an OFI + queue-imbalance logistic regression is competitive with deep models in Nasdaq's static one-tick regime (CSCO/INTC).
+- [[2026-12-19_pandey_tickssm-3-nested-multi-horizon-order-flow]]: rolling OFI (5 / 30 / 300 s) is an input, and future OFI is one of five forecast targets. Zero-shot OFI correlations +0.222 to +0.113 on held-out BTC/ETH days (best among methods), and 5 s OFI +0.254 on a futures probe. Computed from trades, not book queues.
 
 ## Related concepts
-[[Price Impact]] · [[Limit Order Book]] · [[Handcrafted LOB Features]] · [[Mid-Price Prediction]] · [[Feature Normalisation]]
+[[Price Impact]] · [[Limit Order Book]] · [[Handcrafted LOB Features]] · [[Mid-Price Prediction]] · [[Feature Normalisation]] · [[TickSSM]]

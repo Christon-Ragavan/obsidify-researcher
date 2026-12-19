@@ -16,6 +16,7 @@ It is the simplest form of cross-asset transfer, and the baseline any transfer o
 - [[2026-12-02_zhang_deeplob]]: a much smaller version of the idea. Trained on 5 LSE stocks, DeepLOB loses at most 1.55 accuracy points on 5 unseen stocks; the authors call this "universal features".
 - [[2026-12-06_cont_price-impact-of-order-book-events]]: a linear precursor. The same OFI → price relation, with slope ≈ c / depth, holds across 50 US stocks, but it is fitted per stock and ĉ varies. A shared functional form, not a shared parameter.
 - [[2026-12-16_zhang_relative-order-book-mid-price-forecasting]]: a pooled model over 10 SSE stocks, tested on 11 non-training stocks (NLL 0.94 vs 0.84 on the training stocks' new dates). Scale-invariant inputs ([[RelaLOB]]) narrow the gap more than z-scores. On Nasdaq, the cross-stock test (CSCO/INTC → PCLN/TSLA) goes the other way.
+- [[2026-12-19_pandey_tickssm-3-nested-multi-horizon-order-flow]]: pooling across asset classes rather than stocks. One model for crypto futures, Nasdaq equities, FX and gold (63 shards, no symbol identifiers per the v1 card), applied unchanged to an unseen coin and to Polymarket.
 
 ## Related concepts
-[[Transfer Learning]] · [[Pre-training and Fine-tuning]] · [[Domain Adaptation]] · [[Non-Stationarity]] · [[Price Impact]] · [[RelaLOB]]
+[[Transfer Learning]] · [[Pre-training and Fine-tuning]] · [[Domain Adaptation]] · [[Non-Stationarity]] · [[Price Impact]] · [[RelaLOB]] · [[TickSSM]]
