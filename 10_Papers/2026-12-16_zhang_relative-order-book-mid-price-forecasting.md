@@ -18,6 +18,7 @@ tags: [paper, mid-price, probabilistic-forecasting, calibration, normalisation, 
 🆕 New paper, v1 submitted to arXiv on 14 Dec 2026 (primary category q-fin.TR; inside the 14-day window).
 ⚠️ **Secondary sources only for the numbers.** On 16 Dec arxiv.org was rate-limited by the fetch service, so this note was built from two third-party summaries: an "evidence card" on thequant.space that extracts the paper's tables (it says its scores are LLM-assisted, not a replication), and a short news write-up on Finexus. **Every number below should be checked against the PDF** before it's quoted anywhere.
 ✅ **Checked on 17 Dec against the arXiv abstract page:** title, authors (Peiguang Zhang, Heping Fang, Peng Yang), v1 date (14 Dec 2026) and category. The abstract matches the gist of this note: RelaLOB mainly improves calibration of *movement activity* rather than direction across six Shanghai stock panels; depth shares stay informative on static quotes; branch gains are larger for training stocks and quieter sessions; on Nasdaq, simpler linear logit models do better on static one-tick books and RelaLOB only calibrates activity in wider-spread regimes. The PDF was still rate-limited, so the tables are not yet verified.
+✅ **Checked on 19 Dec against the PDF (tables only):** the main-results numbers below match Table 3 (2023) and Table 5 (Q4 2024), which report **5-seed means**; the z-score ablation matches Table 4 (ΔNLL −0.0176 / −0.0352, ΔF1 +1.23 / +2.99); the SafeBiN comparison (Section 6.4, Fig. 6A) gives ΔNLL −0.0106 [−0.0146, −0.0071] on out-of-sample dates and −0.0154 [−0.0225, −0.0104] on non-training stocks. Best-baseline macro-F1 (not in the earlier summary): BinCTABL 0.5242 / 0.4683 (2023), DeepLOB (ϵ=1) 0.5259 and BinCTABL 0.4405 (Q4 2024). ⚠️ Section 6.5 quotes the Q4 2024 non-training comparison as "0.9677 vs 0.9739", which doesn't match Table 5 (0.9540 vs 0.9614); the paper doesn't explain why, so treat the table as primary. Nasdaq figures and the rest of the text not re-checked.
 
 ## TL;DR
 RelaLOB is a probabilistic (Down / Stationary / Up) mid-price forecaster that feeds the model **relative coordinates**: each price level as a distance from the mid in units of the spread, so the input doesn't change if a stock's prices or volumes are rescaled. With window attention and a bid-ask branch it gets the best NLL on Shanghai stocks, and its edge over z-scored inputs is **about twice as large on stocks it never trained on**. Most of the gain is in predicting *whether* the price moves, not *which way*.
@@ -40,7 +41,7 @@ Calibrated probabilities for mid-price moves are hard to get across stocks, beca
 - **Baselines:** MLPLOB, [[DeepLOB]], TLOB, BinCTABL, HLOB, SimLOB, [[TransLOB]]*, LiT* (asterisks as in the source), plus normalisation variants (SafeBiN, z-score), an OFI–QI logit (an [[Order Flow Imbalance]] + queue-imbalance logistic regression) and shared-side LSTM variants.
 
 ## Results
-⚠️ All numbers from the thequant.space evidence card, not checked against the PDF.
+✅ SSE numbers in this table and the two ablation bullets were checked against the PDF on 19 Dec (5-seed means). Nasdaq bullets still from the secondary summaries.
 
 | Test set (SSE) | RelaLOB NLL | Best baseline NLL | RelaLOB macro-F1 |
 |---|---|---|---|

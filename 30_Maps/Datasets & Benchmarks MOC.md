@@ -20,6 +20,7 @@ tags: [map]
 - US Nasdaq via [[LOBSTER]]
 - US consolidated tape (NBBO) via [[NYSE TAQ]]
 - [[Shanghai Stock Exchange]] (China A-shares, snapshot data)
+- Crypto USD-M perpetual futures (BTC, ETH, SUI and others; trade tapes), spot FX (EURUSDT), spot gold (PAXGUSDT) and Polymarket CLOBs, all via [[2026-12-19_pandey_tickssm-3-nested-multi-horizon-order-flow|TickSSM 3]] (no notes yet)
 
 ## Protocol concepts
 - [[Walk-Forward Validation]]
@@ -28,6 +29,7 @@ tags: [map]
 - [[Handcrafted LOB Features]]
 - [[Backtesting]]
 - [[Probabilistic Forecasting]] (NLL, Brier, calibration)
+- [[Realized Volatility]] (RankIC, QLIKE, HAR baseline)
 
 ## Benchmarks
 <!-- Agent adds benchmark studies here -->
@@ -47,5 +49,6 @@ tags: [map]
 | [[2026-12-06_cont_price-impact-of-order-book-events\|Cont, Kukanov & Stoikov 2014 (OFI)]] | [[NYSE TAQ]] (Level I, NBBO) | 50 random S&P 500 stocks | April 2010 (21 days) | none as such: per-stock regressions, same form across stocks; no pooling, no out-of-sample test |
 | [[2026-12-15_sun_passive-action-residual-flow-matching\|Sun et al. 2026 (PAR-FM)]] | [[ABIDES]] (simulated) · LOBench-derived snapshots · [[FI-2010]] | not stated in abstract | not stated | new task (4 unseen order sizes) inside the simulator; real data only as diagnostics; no cross-asset |
 | [[2026-12-16_zhang_relative-order-book-mid-price-forecasting\|Zhang, Fang & Yang 2026 (RelaLOB)]] | [[Shanghai Stock Exchange]] L2 snapshots · [[LOBSTER]] (Nasdaq) | 10 SSE training stocks + 11 non-training · CSCO, INTC → PCLN, TSLA | SSE 2022–2024 · Nasdaq Jan–Mar 2015 | **cross-stock (held-out stocks) and cross-time (new dates, frozen Q4 2024 test)**, reported separately; no cross-market weight transfer |
+| [[2026-12-19_pandey_tickssm-3-nested-multi-horizon-order-flow\|Pandey 2026 (TickSSM 3)]] | trade tapes (L1 executions only): crypto futures, Nasdaq equities, spot FX, spot gold; public [[LOBSTER]] 2012 samples; Polymarket CLOBs | BTC, ETH, SUI + other coins · AAPL, MSFT, SPY · EURUSDT · PAXGUSDT | test: BTC/ETH 16–20 Jan 2025 · SUIUSDT 14 Oct – 12 Dec 2026 · pre-training dates not stated | **cross-asset-class zero-shot** (unseen coin, unseen venue type), frozen-probe and online-adapter variants; per-venue baselines |
 
 Back to [[_Index]]
