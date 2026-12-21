@@ -18,6 +18,7 @@ tags: [map]
 - [[LOB Simulation]]
 - [[Probabilistic Forecasting]]
 - [[Realized Volatility]]
+- [[Level-3 Order Book Data]]
 
 ## Models
 - [[LSTM]]
@@ -30,6 +31,7 @@ tags: [map]
 - [[RelaLOB]]
 - [[State Space Model]]
 - [[TickSSM]]
+- [[LOBRE]]
 
 ## Papers
 <!-- Agent adds papers here, grouped by approach (CNN/LSTM, transformers, ...) -->
@@ -46,6 +48,7 @@ tags: [map]
 - 📚 [[2026-12-02_zhang_deeplob]]: Zhang, Zohren & Roberts (2019). DeepLOB: CNN + Inception + LSTM on raw 10-level snapshots; state of the art on FI-2010, stable on a year of LSE data, transfers to 5 unseen stocks.
 ### Transformers
 - 📚 [[2026-12-05_wallbridge_transformers-for-limit-order-books]]: Wallbridge (2020). [[TransLOB]]: dilated causal convolutions + a 2-block causal Transformer on raw FI-2010 snapshots. Reports F1 88.7 / 80.7 / 88.2 at k = 10 / 20 / 50 (vs DeepLOB 83.4 / 72.8 / 80.4), but [[LOBCAST]] reproduces only 59.4. Calls for self-supervised pre-training.
+- 🆕 [[2026-12-21_linna_lobre-transferable-lob-representations]]: Linna, Baltakys & Kanniainen (2026, abstract only). [[LOBRE]]: a transformer encoder over raw Nasdaq Level-3 messages (one token per message), pre-trained label-free (future order-flow aggregates + masked messages) and used frozen with a small head. Beats the same transformer from scratch on 12/12 assets (+0.049 Macro-F1 on average) on four unnamed short-horizon tasks; ties GBDT and logistic regression on 28 hand-crafted features.
 
 ### Probabilistic forecasting & scale-invariant inputs
 - 🆕 [[2026-12-16_zhang_relative-order-book-mid-price-forecasting]]: Zhang, Fang & Yang (2026, secondary sources only). [[RelaLOB]]: spread-relative book coordinates + window attention + a bid-ask branch, three-state probabilities scored by NLL. Best NLL on SSE (0.8447 vs SimLOB 0.8531); skill is mostly in predicting *whether* the mid moves, not *which way*. An OFI–QI logit is competitive on large-tick Nasdaq stocks.

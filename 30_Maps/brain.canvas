@@ -505,6 +505,33 @@
    "y": 1880,
    "width": 260,
    "height": 60
+  },
+  {
+   "id": "p-linna-2026",
+   "type": "file",
+   "file": "10_Papers/2026-12-21_linna_lobre-transferable-lob-representations.md",
+   "x": 40,
+   "y": 1600,
+   "width": 260,
+   "height": 90
+  },
+  {
+   "id": "c-lobre",
+   "type": "file",
+   "file": "20_Concepts/LOBRE.md",
+   "x": 40,
+   "y": 1720,
+   "width": 260,
+   "height": 60
+  },
+  {
+   "id": "c-l3",
+   "type": "file",
+   "file": "20_Concepts/Level-3 Order Book Data.md",
+   "x": 460,
+   "y": 1380,
+   "width": 260,
+   "height": 60
   }
  ],
  "edges": [
@@ -1431,6 +1458,100 @@
    "id": "e-moc-tl-c-tickssm",
    "fromNode": "moc-tl",
    "toNode": "c-tickssm"
+  },
+  {
+   "id": "e-p-linna-2026-c-lobre",
+   "fromNode": "p-linna-2026",
+   "toNode": "c-lobre",
+   "label": "introduces"
+  },
+  {
+   "id": "e-p-linna-2026-c-ssl",
+   "fromNode": "p-linna-2026",
+   "toNode": "c-ssl",
+   "label": "pre-trains with (AAF + masked messages)"
+  },
+  {
+   "id": "e-p-linna-2026-c-pt",
+   "fromNode": "p-linna-2026",
+   "toNode": "c-pt",
+   "label": "frozen encoder → small head"
+  },
+  {
+   "id": "e-p-linna-2026-c-peft",
+   "fromNode": "p-linna-2026",
+   "toNode": "c-peft",
+   "label": "frozen encoder + small task head"
+  },
+  {
+   "id": "e-p-linna-2026-c-l3",
+   "fromNode": "p-linna-2026",
+   "toNode": "c-l3",
+   "label": "uses (Nasdaq Level-3 messages)"
+  },
+  {
+   "id": "e-p-linna-2026-c-attn",
+   "fromNode": "p-linna-2026",
+   "toNode": "c-attn",
+   "label": "uses (transformer encoder)"
+  },
+  {
+   "id": "e-p-linna-2026-c-hand",
+   "fromNode": "p-linna-2026",
+   "toNode": "c-hand",
+   "label": "matches (GBDT on 28 features)"
+  },
+  {
+   "id": "e-p-linna-2026-c-ofi",
+   "fromNode": "p-linna-2026",
+   "toNode": "c-ofi",
+   "label": "forecasts order-flow aggregates (AAF)"
+  },
+  {
+   "id": "e-p-linna-2026-c-tl",
+   "fromNode": "p-linna-2026",
+   "toNode": "c-tl",
+   "label": "transfers to (held-out assets)"
+  },
+  {
+   "id": "e-p-linna-2026-c-ns",
+   "fromNode": "p-linna-2026",
+   "toNode": "c-ns",
+   "label": "transfers to (six months later)"
+  },
+  {
+   "id": "e-p-linna-2026-p-wallbridge-2020",
+   "fromNode": "p-linna-2026",
+   "toNode": "p-wallbridge-2020",
+   "label": "tests its call for self-supervised pre-training"
+  },
+  {
+   "id": "e-p-linna-2026-p-pandey-2026",
+   "fromNode": "p-linna-2026",
+   "toNode": "p-pandey-2026",
+   "label": "agrees: frozen pre-trained encoder ≈ feature model"
+  },
+  {
+   "id": "e-c-lobre-c-attn",
+   "fromNode": "c-lobre",
+   "toNode": "c-attn",
+   "label": "uses"
+  },
+  {
+   "id": "e-c-lobre-c-l3",
+   "fromNode": "c-lobre",
+   "toNode": "c-l3",
+   "label": "reads"
+  },
+  {
+   "id": "e-moc-tl-c-lobre",
+   "fromNode": "moc-tl",
+   "toNode": "c-lobre"
+  },
+  {
+   "id": "e-moc-data-c-l3",
+   "fromNode": "moc-data",
+   "toNode": "c-l3"
   }
  ]
 }

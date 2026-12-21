@@ -16,6 +16,7 @@ tags: [map]
 - [[Catastrophic Forgetting]] (source drift after adaptation)
 - [[RelaLOB]] (spread-relative inputs: cross-stock invariance by construction)
 - [[TickSSM]] (small pre-trained order-flow foundation model; public weights)
+- [[LOBRE]] (frozen self-supervised Level-3 message encoder; AAF objective)
 
 ## Transfer settings in LOB research
 - Cross-asset (stock → stock)
@@ -23,6 +24,7 @@ tags: [map]
 - Cross-regime (calm → volatile, year → year)
 - Cross-asset-class (equities ↔ futures ↔ crypto)
 - New task on a pre-trained model (e.g. new actions in a simulator)
+- Low-label adaptation (frozen encoder + small head on 1–15 days of labels)
 
 ## Papers
 <!-- Agent adds papers here, grouped by transfer setting -->
@@ -36,7 +38,7 @@ tags: [map]
 - 📚 [[2026-12-04_prata_lob-based-deep-learning-benchmark]]: Prata et al. (2024). 15 architectures retrained on Nasdaq 2021/2022 after FI-2010. FI-2010 rankings don't carry over: the F1 spread shrinks from ≈ 40 to ≈ 8 points and the top model loses ≈ 20 points. No weights are transferred.
 
 ### Pre-training (proposed, not yet tested in the brain)
-- 📚 [[2026-12-05_wallbridge_transformers-for-limit-order-books]]: Wallbridge (2020). A from-scratch LOB Transformer that overfits FI-2010 and is sensitive to initialisation. The paper argues models "should implement self-supervision as pretraining". No transfer test: the "before" picture for a pre-training chapter.
+- 📚 [[2026-12-05_wallbridge_transformers-for-limit-order-books]]: Wallbridge (2020). A from-scratch LOB Transformer that overfits FI-2010 and is sensitive to initialisation. The paper argues models "should implement self-supervision as pretraining". No transfer test: the "before" picture for a pre-training chapter. (Tested in 2026 by [[2026-12-21_linna_lobre-transferable-lob-representations|LOBRE]]: pre-trained beats from-scratch on every asset.)
 
 ### Pre-train → adapt (frozen backbone vs full update)
 - 🆕 [[2026-12-15_sun_passive-action-residual-flow-matching]]: Sun, Ren & Cao (2026, abstract only). A pre-trained flow-matching LOB simulator adapted to 4 unseen market-order sizes in [[ABIDES]]. Adapter-only: MAE 0.4788, zero drift on no-action behaviour; full update of a joint model: MAE 0.4707, drift 0.3236. Reports target gain *and* source drift.
@@ -44,7 +46,11 @@ tags: [map]
 ### Cross-asset-class (pre-train once → zero-shot / frozen probe)
 - 🆕 [[2026-12-19_pandey_tickssm-3-nested-multi-horizon-order-flow]]: Pandey (2026). [[TickSSM]] 3 (3.54M) pre-trained self-supervised on trades from crypto futures, Nasdaq equities, FX and gold. Zero-shot 60 s volatility RankIC +0.809 on an unseen coin (60 days) and best on Polymarket (+0.418 vs LightGBM +0.350), but venue-fitted LightGBM/HAR lead on FX, gold and 2012 Nasdaq. Volatility transfers; return direction hardly does (≤ 0.07). Trades only, single seed.
 
+### Pre-train → frozen encoder (held-out assets, low labels)
+- 🆕 [[2026-12-21_linna_lobre-transferable-lob-representations]]: Linna, Baltakys & Kanniainen (2026, abstract only). [[LOBRE]]: a transformer pre-trained label-free on Nasdaq Level-3 messages of 6 assets, frozen, with a small head on 1 or 15 days of labels. +0.049 Macro-F1 over the same transformer from scratch across 12 assets (6 held out; every asset improves, most with 1 day of labels) and +0.049 on 6 more assets from other sectors six months later. Ties GBDT on 28 hand-crafted features. Masked modelling alone gives no usable frozen representation; forecasting future order-flow aggregates (AAF) does (+0.055).
+
 ### Cross-regime / cross-time
+- 🆕 [[2026-12-21_linna_lobre-transferable-lob-representations]]: a frozen pre-trained encoder keeps its +0.049 Macro-F1 lead on 6 additional assets from other sectors tested six months later (abstract only).
 - 📚 [[2026-12-06_cont_price-impact-of-order-book-events]]: intraday regime shift. Price impact is ~5× higher at the open than at the close, and conditioning on depth explains it: adaptation by an observable covariate.
 - 📚 [[2026-12-03_ntakaris_benchmark-dataset-mid-price-forecasting]]: Ntakaris et al. (2018). FI-2010's anchored folds test each model on the next unseen day, but within 10 days of one month: a cross-time test in name only. No cross-stock test.
 - 📚 [[2026-12-01_sirignano_universal-features-of-price-formation]]: same model stays accurate on Jan–Mar 2017 without recalibration (trained Jan 2014 – May 2015).

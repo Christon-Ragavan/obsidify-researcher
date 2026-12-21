@@ -16,6 +16,7 @@ Attention is the dominant design choice in recent LOB models, and it underpins t
 
 - [[2026-12-05_wallbridge_transformers-for-limit-order-books]]: [[TransLOB]], a small causal Transformer (2 shared-weight blocks, 3 heads, d = 15) after dilated convolutions. Reports FI-2010 F1 88.7 at k = 10. Most attention goes to the most recent time steps.
 - [[2026-12-16_zhang_relative-order-book-mid-price-forecasting]]: [[RelaLOB]] uses window attention over the last 200 book states plus a separate bid-ask branch.
+- [[2026-12-21_linna_lobre-transferable-lob-representations]]: [[LOBRE]], a transformer encoder over irregular Level-3 message streams (one message per token), pre-trained self-supervised and used frozen (abstract only).
 
 ## Related concepts
-[[TransLOB]] · [[Self-Supervised Learning]] · [[DeepLOB]] · [[LSTM]] · [[Convolutional Neural Network]] · [[Pre-training and Fine-tuning]] · [[LOBCAST]] · [[RelaLOB]]
+[[TransLOB]] · [[Self-Supervised Learning]] · [[DeepLOB]] · [[LSTM]] · [[Convolutional Neural Network]] · [[Pre-training and Fine-tuning]] · [[LOBCAST]] · [[RelaLOB]] · [[LOBRE]]

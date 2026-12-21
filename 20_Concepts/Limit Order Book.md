@@ -18,4 +18,4 @@ It's the raw input for every model in this project. How an LOB is represented (l
 - [[2026-12-06_cont_price-impact-of-order-book-events]]: Level I only (best bid/ask prices and sizes from TAQ). Net queue changes at the best quotes ([[Order Flow Imbalance]]) explain most 10-second mid-price changes.
 
 ## Related concepts
-[[Mid-Price Prediction]] · [[FI-2010]] · [[LOBSTER]] · [[Long Memory]] · [[London Stock Exchange]] · [[Convolutional Neural Network]] · [[Handcrafted LOB Features]] · [[Nasdaq Nordic]] · [[Order Flow Imbalance]] · [[Price Impact]] · [[NYSE TAQ]]
+[[Mid-Price Prediction]] · [[FI-2010]] · [[LOBSTER]] · [[Long Memory]] · [[London Stock Exchange]] · [[Convolutional Neural Network]] · [[Handcrafted LOB Features]] · [[Nasdaq Nordic]] · [[Order Flow Imbalance]] · [[Price Impact]] · [[NYSE TAQ]] · [[Level-3 Order Book Data]]
