@@ -16,6 +16,7 @@ It explains most short-horizon mid-price changes with a simple linear relation, 
 - [[2026-12-03_ntakaris_benchmark-dataset-mid-price-forecasting]]: [[FI-2010]]'s 144 hand-crafted features contain no OFI.
 - [[2026-12-16_zhang_relative-order-book-mid-price-forecasting]]: an OFI + queue-imbalance logistic regression is competitive with deep models in Nasdaq's static one-tick regime (CSCO/INTC).
 - [[2026-12-19_pandey_tickssm-3-nested-multi-horizon-order-flow]]: rolling OFI (5 / 30 / 300 s) is an input, and future OFI is one of five forecast targets. Zero-shot OFI correlations +0.222 to +0.113 on held-out BTC/ETH days (best among methods), and 5 s OFI +0.254 on a futures probe. Computed from trades, not book queues.
+- [[2026-12-21_linna_lobre-transferable-lob-representations]]: forecasting future order-flow aggregates (AAF) is the pre-training objective that makes [[LOBRE]]'s frozen representation useful, +0.055 Macro-F1 over masked modelling alone. Close to the "OFI as a pre-training target" idea, though the exact aggregates aren't given in the abstract.
 
 ## Related concepts
-[[Price Impact]] · [[Limit Order Book]] · [[Handcrafted LOB Features]] · [[Mid-Price Prediction]] · [[Feature Normalisation]] · [[TickSSM]]
+[[Price Impact]] · [[Limit Order Book]] · [[Handcrafted LOB Features]] · [[Mid-Price Prediction]] · [[Feature Normalisation]] · [[TickSSM]] · [[LOBRE]]
