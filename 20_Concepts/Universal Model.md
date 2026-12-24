@@ -18,6 +18,7 @@ It is the simplest form of cross-asset transfer, and the baseline any transfer o
 - [[2026-12-16_zhang_relative-order-book-mid-price-forecasting]]: a pooled model over 10 SSE stocks, tested on 11 non-training stocks (NLL 0.94 vs 0.84 on the training stocks' new dates). Scale-invariant inputs ([[RelaLOB]]) narrow the gap more than z-scores. On Nasdaq, the cross-stock test (CSCO/INTC → PCLN/TSLA) goes the other way.
 - [[2026-12-19_pandey_tickssm-3-nested-multi-horizon-order-flow]]: pooling across asset classes rather than stocks. One model for crypto futures, Nasdaq equities, FX and gold (63 shards, no symbol identifiers per the v1 card), applied unchanged to an unseen coin and to Polymarket.
 - [[2026-12-21_linna_lobre-transferable-lob-representations]]: one encoder pre-trained on 6 Nasdaq assets, shared frozen across 18 assets with a small per-task head; better than from-scratch on every one of the 12 main assets (abstract only).
+- [[2026-12-24_iosifidis_hermes-pretrained-foundation-model-intraday]]: one pre-trained model serving ~2,000 US stocks through scale-free inputs and a daily context token (one-minute bars). Tested on later dates, not on unseen tickers or other markets.
 
 ## Related concepts
-[[Transfer Learning]] · [[Pre-training and Fine-tuning]] · [[Domain Adaptation]] · [[Non-Stationarity]] · [[Price Impact]] · [[RelaLOB]] · [[TickSSM]] · [[LOBRE]]
+[[Transfer Learning]] · [[Pre-training and Fine-tuning]] · [[Domain Adaptation]] · [[Non-Stationarity]] · [[Price Impact]] · [[RelaLOB]] · [[TickSSM]] · [[LOBRE]] · [[HERMES]]

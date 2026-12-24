@@ -32,6 +32,8 @@ tags: [map]
 - [[State Space Model]]
 - [[TickSSM]]
 - [[LOBRE]]
+- [[HERMES]] (bars, not LOB)
+- [[Time-Series Foundation Model]]
 
 ## Papers
 <!-- Agent adds papers here, grouped by approach (CNN/LSTM, transformers, ...) -->
@@ -55,6 +57,9 @@ tags: [map]
 
 ### State-space foundation models (trade / order flow)
 - 🆕 [[2026-12-19_pandey_tickssm-3-nested-multi-horizon-order-flow]]: Pandey (2026). [[TickSSM]] 3: 6 continuous-time selective [[State Space Model|SSM]] blocks over raw trades, one nested head for volatility, count, return, OFI and jumps at 5 s – 15 min, plus a frozen-backbone online adapter. Beats its v2 on 19/20 targets; LightGBM on 20 engineered features still leads short-horizon volatility. No book depth.
+
+### Market foundation models on bars (no order book; for the pre-training recipe)
+- 🆕 [[2026-12-24_iosifidis_hermes-pretrained-foundation-model-intraday]]: Iosifidis (2026). [[HERMES]]: encoder-only Transformer over a scale-free window of 30–120 one-minute bars plus a daily context token, pre-trained to forecast quantiles of high, low, close, volume and realised volatility at 5–60 min. Beats GRU, LSTM, HAR and bar-fed [[DeepLOB]] / TABL by ≈ 2% on next-hour volatility and volume; 3 layers ≈ 12 layers.
 
 ### Generative models & simulators
 - 🆕 [[2026-12-15_sun_passive-action-residual-flow-matching]]: Sun, Ren & Cao (2026, abstract only). PAR-FM: a [[Flow Matching]] LOB simulator with a frozen passive (no-action) generator and a gated action residual, adapted to unseen market-order sizes. Simulation, not forecasting.

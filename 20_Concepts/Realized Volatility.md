@@ -13,6 +13,7 @@ Volatility is a scale-free, label-free target defined on every asset, and it see
 
 ## Papers
 - [[2026-12-19_pandey_tickssm-3-nested-multi-horizon-order-flow]]: forecasts RV at 5 s – 15 min as one of five targets. Zero-shot 60 s RV RankIC ranges from +0.168 (2012 Nasdaq) to +0.809 (unseen coin SUIUSDT), while zero-shot return correlations stay ≤ 0.07. HAR and LightGBM remain strong baselines.
+- [[2026-12-24_iosifidis_hermes-pretrained-foundation-model-intraday]]: next-60-minute and rest-of-day RV forecasting on US stocks, scored by QLIKE against two HAR-type baselines. Fine-tuned [[HERMES]] 0.1330 vs HAR 0.1450 and GRU 0.1354; RV is also one of its five pre-training targets.
 
 ## Related concepts
-[[TickSSM]] · [[Probabilistic Forecasting]] · [[Mid-Price Prediction]] · [[Non-Stationarity]] · [[Order Flow Imbalance]]
+[[TickSSM]] · [[Probabilistic Forecasting]] · [[Mid-Price Prediction]] · [[Non-Stationarity]] · [[Order Flow Imbalance]] · [[HERMES]]

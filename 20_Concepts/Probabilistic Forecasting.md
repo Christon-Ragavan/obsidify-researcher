@@ -13,6 +13,7 @@ Most LOB papers report accuracy or F1, which hide whether the model's confidence
 
 ## Papers
 - [[2026-12-16_zhang_relative-order-book-mid-price-forecasting]]: three-state mid-price probabilities scored by NLL and Brier, with CORP reliability and Murphy-diagram diagnostics; reports NLL separately for out-of-sample dates and non-training stocks (0.84 vs 0.94 on SSE, per a secondary summary).
+- [[2026-12-24_iosifidis_hermes-pretrained-foundation-model-intraday]]: pre-trains on 0.1 / 0.5 / 0.9 quantiles of five path functionals at four horizons with a pinball loss; downstream point forecasts scored by QLIKE and MAE (calibration of the quantiles not reported).
 
 ## Related concepts
-[[Mid-Price Prediction]] · [[Mid-Price Labelling]] · [[RelaLOB]] · [[Non-Stationarity]] · [[Domain Adaptation]]
+[[Mid-Price Prediction]] · [[Mid-Price Labelling]] · [[RelaLOB]] · [[Non-Stationarity]] · [[Domain Adaptation]] · [[HERMES]]

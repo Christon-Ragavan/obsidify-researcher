@@ -17,7 +17,7 @@
    "x": -420,
    "y": -120,
    "width": 340,
-   "height": 2120,
+   "height": 2520,
    "color": "4"
   },
   {
@@ -27,7 +27,7 @@
    "x": 0,
    "y": -120,
    "width": 340,
-   "height": 2120,
+   "height": 2520,
    "color": "5"
   },
   {
@@ -37,7 +37,7 @@
    "x": 420,
    "y": -120,
    "width": 340,
-   "height": 2120,
+   "height": 2520,
    "color": "3"
   },
   {
@@ -147,7 +147,7 @@
    "type": "file",
    "file": "30_Maps/Research Gaps.md",
    "x": 20,
-   "y": 2040,
+   "y": 2440,
    "width": 300,
    "height": 70,
    "color": "1"
@@ -530,6 +530,33 @@
    "file": "20_Concepts/Level-3 Order Book Data.md",
    "x": 460,
    "y": 1380,
+   "width": 260,
+   "height": 60
+  },
+  {
+   "id": "p-iosifidis-2026",
+   "type": "file",
+   "file": "10_Papers/2026-12-24_iosifidis_hermes-pretrained-foundation-model-intraday.md",
+   "x": 40,
+   "y": 1820,
+   "width": 260,
+   "height": 90
+  },
+  {
+   "id": "c-hermes",
+   "type": "file",
+   "file": "20_Concepts/HERMES.md",
+   "x": 40,
+   "y": 1940,
+   "width": 260,
+   "height": 60
+  },
+  {
+   "id": "c-tsfm",
+   "type": "file",
+   "file": "20_Concepts/Time-Series Foundation Model.md",
+   "x": 40,
+   "y": 2040,
    "width": 260,
    "height": 60
   }
@@ -1552,6 +1579,99 @@
    "id": "e-moc-data-c-l3",
    "fromNode": "moc-data",
    "toNode": "c-l3"
+  },
+  {
+   "id": "e-p-iosifidis-2026-c-hermes",
+   "fromNode": "p-iosifidis-2026",
+   "toNode": "c-hermes",
+   "label": "introduces"
+  },
+  {
+   "id": "e-p-iosifidis-2026-c-pt",
+   "fromNode": "p-iosifidis-2026",
+   "toNode": "c-pt",
+   "label": "uses (pre-train → probe / fine-tune / forecast head)"
+  },
+  {
+   "id": "e-p-iosifidis-2026-c-tsfm",
+   "fromNode": "p-iosifidis-2026",
+   "toNode": "c-tsfm",
+   "label": "outperforms (zero-shot and with heads)"
+  },
+  {
+   "id": "e-p-iosifidis-2026-c-norm",
+   "fromNode": "p-iosifidis-2026",
+   "toNode": "c-norm",
+   "label": "uses (scale-free window + context token)"
+  },
+  {
+   "id": "e-p-iosifidis-2026-c-rv",
+   "fromNode": "p-iosifidis-2026",
+   "toNode": "c-rv",
+   "label": "evaluates on (next-hour and rest-of-day RV, QLIKE)"
+  },
+  {
+   "id": "e-p-iosifidis-2026-c-prob",
+   "fromNode": "p-iosifidis-2026",
+   "toNode": "c-prob",
+   "label": "uses (multi-horizon quantile pre-training)"
+  },
+  {
+   "id": "e-p-iosifidis-2026-c-deeplob",
+   "fromNode": "p-iosifidis-2026",
+   "toNode": "c-deeplob",
+   "label": "compares with (bar-fed baseline)"
+  },
+  {
+   "id": "e-p-iosifidis-2026-c-attn",
+   "fromNode": "p-iosifidis-2026",
+   "toNode": "c-attn",
+   "label": "uses (encoder-only Transformer)"
+  },
+  {
+   "id": "e-p-iosifidis-2026-c-ns",
+   "fromNode": "p-iosifidis-2026",
+   "toNode": "c-ns",
+   "label": "transfers to (1.5 years later)"
+  },
+  {
+   "id": "e-p-iosifidis-2026-p-linna-2026",
+   "fromNode": "p-iosifidis-2026",
+   "toNode": "p-linna-2026",
+   "label": "agrees: pre-trained beats from-scratch, by a small margin"
+  },
+  {
+   "id": "e-p-iosifidis-2026-p-pandey-2026",
+   "fromNode": "p-iosifidis-2026",
+   "toNode": "p-pandey-2026",
+   "label": "agrees: small market models, volatility as the transferable target"
+  },
+  {
+   "id": "e-c-hermes-c-attn",
+   "fromNode": "c-hermes",
+   "toNode": "c-attn",
+   "label": "uses"
+  },
+  {
+   "id": "e-c-hermes-c-pt",
+   "fromNode": "c-hermes",
+   "toNode": "c-pt",
+   "label": "is an instance of"
+  },
+  {
+   "id": "e-moc-tl-c-hermes",
+   "fromNode": "moc-tl",
+   "toNode": "c-hermes"
+  },
+  {
+   "id": "e-moc-tl-c-tsfm",
+   "fromNode": "moc-tl",
+   "toNode": "c-tsfm"
+  },
+  {
+   "id": "e-moc-lob-c-hermes",
+   "fromNode": "moc-lob",
+   "toNode": "c-hermes"
   }
  ]
 }
