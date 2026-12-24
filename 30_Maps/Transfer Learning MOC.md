@@ -17,6 +17,8 @@ tags: [map]
 - [[RelaLOB]] (spread-relative inputs: cross-stock invariance by construction)
 - [[TickSSM]] (small pre-trained order-flow foundation model; public weights)
 - [[LOBRE]] (frozen self-supervised Level-3 message encoder; AAF objective)
+- [[HERMES]] (pre-trained intraday foundation model on minute bars; scale-free window + context token)
+- [[Time-Series Foundation Model]] (generic zero-shot forecasters: Chronos, TimesFM, Kronos)
 
 ## Transfer settings in LOB research
 - Cross-asset (stock → stock)
@@ -25,6 +27,7 @@ tags: [map]
 - Cross-asset-class (equities ↔ futures ↔ crypto)
 - New task on a pre-trained model (e.g. new actions in a simulator)
 - Low-label adaptation (frozen encoder + small head on 1–15 days of labels)
+- Generic → domain (off-the-shelf time-series foundation model vs market-specific pre-training)
 
 ## Papers
 <!-- Agent adds papers here, grouped by transfer setting -->
@@ -49,8 +52,12 @@ tags: [map]
 ### Pre-train → frozen encoder (held-out assets, low labels)
 - 🆕 [[2026-12-21_linna_lobre-transferable-lob-representations]]: Linna, Baltakys & Kanniainen (2026, abstract only). [[LOBRE]]: a transformer pre-trained label-free on Nasdaq Level-3 messages of 6 assets, frozen, with a small head on 1 or 15 days of labels. +0.049 Macro-F1 over the same transformer from scratch across 12 assets (6 held out; every asset improves, most with 1 day of labels) and +0.049 on 6 more assets from other sectors six months later. Ties GBDT on 28 hand-crafted features. Masked modelling alone gives no usable frozen representation; forecasting future order-flow aggregates (AAF) does (+0.055).
 
+### Pre-train → probe / fine-tune / reuse head (market data, not LOB)
+- 🆕 [[2026-12-24_iosifidis_hermes-pretrained-foundation-model-intraday]]: Iosifidis (2026). [[HERMES]]: a 2.4M-parameter Transformer pre-trained on 22.5 years of US one-minute bars (1,971 tickers) with multi-horizon quantile targets. Next-hour volatility QLIKE: fine-tuned 0.1330, frozen linear probe 0.1333, same network from scratch 0.1356, GRU 0.1354. Only +1.9% over from scratch, but beats generic [[Time-Series Foundation Model|time-series foundation models]] zero-shot by +7.5% to +84.8%. With 10k labels, reusing the pre-trained forecast head beats fine-tuning. Bars only, US only.
+
 ### Cross-regime / cross-time
 - 🆕 [[2026-12-21_linna_lobre-transferable-lob-representations]]: a frozen pre-trained encoder keeps its +0.049 Macro-F1 lead on 6 additional assets from other sectors tested six months later (abstract only).
+- 🆕 [[2026-12-24_iosifidis_hermes-pretrained-foundation-model-intraday]]: pre-training ends Dec 2023, testing runs Jul 2025 – Nov 2026; the model still beats all baselines, but decay across the 17 test months isn't measured (one pooled average).
 - 📚 [[2026-12-06_cont_price-impact-of-order-book-events]]: intraday regime shift. Price impact is ~5× higher at the open than at the close, and conditioning on depth explains it: adaptation by an observable covariate.
 - 📚 [[2026-12-03_ntakaris_benchmark-dataset-mid-price-forecasting]]: Ntakaris et al. (2018). FI-2010's anchored folds test each model on the next unseen day, but within 10 days of one month: a cross-time test in name only. No cross-stock test.
 - 📚 [[2026-12-01_sirignano_universal-features-of-price-formation]]: same model stays accurate on Jan–Mar 2017 without recalibration (trained Jan 2014 – May 2015).

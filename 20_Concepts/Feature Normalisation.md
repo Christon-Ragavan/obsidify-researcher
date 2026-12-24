@@ -19,6 +19,7 @@ LOB prices and volumes live on very different scales across stocks and over time
 - [[2026-12-05_wallbridge_transformers-for-limit-order-books]]: z-scores with the previous day's mean and standard deviation (past-only, per day). Not ablated.
 - [[2026-12-06_cont_price-impact-of-order-book-events]]: suggests a mechanism-based normalisation. Price impact scales as 1 / depth (λ̂ = 0.98), so dividing order flow by average depth puts stocks on a common impact scale.
 - [[2026-12-16_zhang_relative-order-book-mid-price-forecasting]]: the first clean normalisation ablation on a held-out-stock split. Spread-relative coordinates ([[RelaLOB]]) beat training-set z-scores by ΔNLL −0.0176 on new dates but −0.0352 on **non-training stocks** (macro-F1 +1.23 vs +2.99 points), and beat adaptive normalisation (SafeBiN) too. Numbers from a secondary summary, not yet checked against the PDF.
+- [[2026-12-24_iosifidis_hermes-pretrained-foundation-model-intraday]]: per-window scale-free inputs for minute bars: prices as log(p / last close) / window σ, volume as a window z-score of log(1 + v). The scale removed is handed back through a daily context token (volatility and volume vs their 20-day means, mean volatility level). Not ablated on its own, but adding the context token (with realised-volatility targets) gives the largest objective gain.
 
 ## Related concepts
-[[Domain Adaptation]] · [[Non-Stationarity]] · [[Handcrafted LOB Features]] · [[FI-2010]] · [[Order Flow Imbalance]] · [[RelaLOB]]
+[[Domain Adaptation]] · [[Non-Stationarity]] · [[Handcrafted LOB Features]] · [[FI-2010]] · [[Order Flow Imbalance]] · [[RelaLOB]] · [[HERMES]]
