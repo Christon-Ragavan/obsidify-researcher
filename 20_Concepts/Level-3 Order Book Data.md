@@ -14,6 +14,7 @@ Message streams are irregular in time and very long, but they are the rawest and
 ## Papers
 - [[2026-12-01_sirignano_universal-features-of-price-formation]]: uses Nasdaq Level III data reconstructed by [[LOBSTER]] for ~1,000 stocks (2014–2017), turned into book states for a pooled LSTM.
 - [[2026-12-21_linna_lobre-transferable-lob-representations]]: [[LOBRE]] tokenises raw Nasdaq Level-3 messages one per token and pre-trains a transformer on them without labels (abstract only).
+- [[2026-12-25_firoozye_queue-position-estimation-l2-l3-supervision]]: uses Level-3 data as **labels**, not inputs. Exact queue-ahead volumes from Nasdaq (10-level LOBSTER data and full-depth AAPL replays) and CME (Databento market-by-order) supervise an estimator that runs on Level-2 data only. A route for L3-trained knowledge to reach L2-only venues.
 
 ## Related concepts
-[[Limit Order Book]] · [[LOBSTER]] · [[Self-Supervised Learning]] · [[LOBRE]] · [[Order Flow Imbalance]] · [[Handcrafted LOB Features]]
+[[Limit Order Book]] · [[LOBSTER]] · [[Self-Supervised Learning]] · [[LOBRE]] · [[Order Flow Imbalance]] · [[Handcrafted LOB Features]] · [[Queue Position]] · [[DAgger]]

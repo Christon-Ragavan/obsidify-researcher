@@ -19,6 +19,7 @@ tags: [map]
 - [[Probabilistic Forecasting]]
 - [[Realized Volatility]]
 - [[Level-3 Order Book Data]]
+- [[Queue Position]] (execution-side; volume ahead of a resting order)
 
 ## Models
 - [[LSTM]]
@@ -34,6 +35,7 @@ tags: [map]
 - [[LOBRE]]
 - [[HERMES]] (bars, not LOB)
 - [[Time-Series Foundation Model]]
+- [[DAgger]] (training method for models fed their own outputs)
 
 ## Papers
 <!-- Agent adds papers here, grouped by approach (CNN/LSTM, transformers, ...) -->
@@ -60,6 +62,9 @@ tags: [map]
 
 ### Market foundation models on bars (no order book; for the pre-training recipe)
 - 🆕 [[2026-12-24_iosifidis_hermes-pretrained-foundation-model-intraday]]: Iosifidis (2026). [[HERMES]]: encoder-only Transformer over a scale-free window of 30–120 one-minute bars plus a daily context token, pre-trained to forecast quantiles of high, low, close, volume and realised volatility at 5–60 min. Beats GRU, LSTM, HAR and bar-fed [[DeepLOB]] / TABL by ≈ 2% on next-hour volatility and volume; 3 layers ≈ 12 layers.
+
+### Execution-side estimation (queue position; not price prediction)
+- 🆕 [[2026-12-25_firoozye_queue-position-estimation-l2-l3-supervision]]: Firoozye & Treleaven (2026). An O(1) online estimator tracks volume ahead of a resting order on Level-2 feeds; a learned probability that each cancel came from ahead (11 relative features, 16-unit MLP, [[DAgger]] with Level-3 labels) replaces fixed rules. AAPL: 7.2% (pessimistic) → 2.8%; 71 stocks: 6.57% → 2.98% median; 307 ns per call. Size match against recent adds is the main signal.
 
 ### Generative models & simulators
 - 🆕 [[2026-12-15_sun_passive-action-residual-flow-matching]]: Sun, Ren & Cao (2026, abstract only). PAR-FM: a [[Flow Matching]] LOB simulator with a frozen passive (no-action) generator and a gated action residual, adapted to unseen market-order sizes. Simulation, not forecasting.

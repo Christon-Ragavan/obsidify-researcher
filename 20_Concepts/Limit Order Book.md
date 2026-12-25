@@ -16,6 +16,7 @@ It's the raw input for every model in this project. How an LOB is represented (l
 - [[2026-12-02_zhang_deeplob]]: the 100 most recent snapshots of 10 levels (price and volume on both sides) as a 100×40 image-like input.
 - [[2026-12-03_ntakaris_benchmark-dataset-mid-price-forecasting]]: 10-level Helsinki book summarised every 10 events as 144 [[Handcrafted LOB Features]]; no order-flow sequence.
 - [[2026-12-06_cont_price-impact-of-order-book-events]]: Level I only (best bid/ask prices and sizes from TAQ). Net queue changes at the best quotes ([[Order Flow Imbalance]]) explain most 10-second mid-price changes.
+- [[2026-12-25_firoozye_queue-position-estimation-l2-l3-supervision]]: compares the Level-2 view (total size per price level) with the Level-3 view (individual orders in time priority). The L2 view hides where cancellations sit in the queue, which is what the paper learns to estimate ([[Queue Position]]).
 
 ## Related concepts
-[[Mid-Price Prediction]] · [[FI-2010]] · [[LOBSTER]] · [[Long Memory]] · [[London Stock Exchange]] · [[Convolutional Neural Network]] · [[Handcrafted LOB Features]] · [[Nasdaq Nordic]] · [[Order Flow Imbalance]] · [[Price Impact]] · [[NYSE TAQ]] · [[Level-3 Order Book Data]]
+[[Mid-Price Prediction]] · [[FI-2010]] · [[LOBSTER]] · [[Long Memory]] · [[London Stock Exchange]] · [[Convolutional Neural Network]] · [[Handcrafted LOB Features]] · [[Nasdaq Nordic]] · [[Order Flow Imbalance]] · [[Price Impact]] · [[NYSE TAQ]] · [[Level-3 Order Book Data]] · [[Queue Position]]

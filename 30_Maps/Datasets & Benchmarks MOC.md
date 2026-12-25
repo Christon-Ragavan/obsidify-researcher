@@ -13,6 +13,7 @@ tags: [map]
 - [[NYSE TAQ]] (US consolidated trades and best quotes, Level I)
 - [[ABIDES]] (agent-based market simulator; paired counterfactuals)
 - [[Shanghai Stock Exchange]] Level-2 snapshots (3-second cadence, via the Juyuan vendor; proprietary)
+- CME E-mini S&P 500 futures, market-by-order via Databento (one day, 3 Mar 2025, used by [[2026-12-25_firoozye_queue-position-estimation-l2-l3-supervision|Firoozye & Treleaven]]; no note yet)
 - LOBench (snapshots used by [[2026-12-15_sun_passive-action-residual-flow-matching|PAR-FM]]; no note yet, details not checked)
 
 ## Venues
@@ -22,6 +23,7 @@ tags: [map]
 - US consolidated tape (NBBO) via [[NYSE TAQ]]
 - [[Shanghai Stock Exchange]] (China A-shares, snapshot data)
 - Crypto USD-M perpetual futures (BTC, ETH, SUI and others; trade tapes), spot FX (EURUSDT), spot gold (PAXGUSDT) and Polymarket CLOBs, all via [[2026-12-19_pandey_tickssm-3-nested-multi-horizon-order-flow|TickSSM 3]] (no notes yet)
+- CME Globex (E-mini S&P 500 futures, market-by-order) via [[2026-12-25_firoozye_queue-position-estimation-l2-l3-supervision|Firoozye & Treleaven]] (no note yet)
 
 ## Protocol concepts
 - [[Walk-Forward Validation]]
@@ -53,5 +55,6 @@ tags: [map]
 | [[2026-12-19_pandey_tickssm-3-nested-multi-horizon-order-flow\|Pandey 2026 (TickSSM 3)]] | trade tapes (L1 executions only): crypto futures, Nasdaq equities, spot FX, spot gold; public [[LOBSTER]] 2012 samples; Polymarket CLOBs | BTC, ETH, SUI + other coins · AAPL, MSFT, SPY · EURUSDT · PAXGUSDT | test: BTC/ETH 16–20 Jan 2025 · SUIUSDT 14 Oct – 12 Dec 2026 · pre-training dates not stated | **cross-asset-class zero-shot** (unseen coin, unseen venue type), frozen-probe and online-adapter variants; per-venue baselines |
 | [[2026-12-21_linna_lobre-transferable-lob-representations\|Linna et al. 2026 (LOBRE)]] | Nasdaq [[Level-3 Order Book Data\|Level-3 messages]] (vendor not stated in abstract) | 6 pre-training + 6 held-out assets · 6 additional assets from other sectors | not stated; additional set six months later | **cross-asset (held-out assets) with a frozen encoder, 1 vs 15 days of labels**, plus cross-sector and cross-time (six months later); same venue only |
 | [[2026-12-24_iosifidis_hermes-pretrained-foundation-model-intraday\|Iosifidis 2026 (HERMES)]] | FirstRate Data one-minute OHLCV bars (no order book) | monthly top 500 US stocks by dollar volume (1,971 tickers); 200 test stocks per session | Jun 2001 – Nov 2026 (pre-train to Dec 2023, test Jul 2025 – Nov 2026) | **cross-time** (1.5-year gap) and pooled cross-stock within one universe; no unseen-ticker or cross-market test |
+| [[2026-12-25_firoozye_queue-position-estimation-l2-l3-supervision\|Firoozye & Treleaven 2026 (queue position)]] | [[LOBSTER]] Nasdaq (10 levels) · full-depth AAPL replays · CME ES market-by-order (Databento) | 71 Nasdaq stocks (27 large-, 16 mid-, 28 small-tick) · AAPL · ES futures | LOBSTER Mar–Jun 2026 (30 days/stock) · AAPL 3–7 Aug 2026 · ES 3 Mar 2025 | **single-source zero-shot cross-stock** (AAPL → 71 stocks) and **cross-asset-class + cross-year** (equities 2026 → futures 2025); cross-feed-granularity (events → 1–100 ms snapshots). Execution target (queue position), not price |
 
 Back to [[_Index]]

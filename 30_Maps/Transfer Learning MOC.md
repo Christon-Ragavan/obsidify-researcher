@@ -19,6 +19,7 @@ tags: [map]
 - [[LOBRE]] (frozen self-supervised Level-3 message encoder; AAF objective)
 - [[HERMES]] (pre-trained intraday foundation model on minute bars; scale-free window + context token)
 - [[Time-Series Foundation Model]] (generic zero-shot forecasters: Chronos, TimesFM, Kronos)
+- [[DAgger]] (training on the model's own rollouts: self-induced distribution shift)
 
 ## Transfer settings in LOB research
 - Cross-asset (stock → stock)
@@ -28,6 +29,7 @@ tags: [map]
 - New task on a pre-trained model (e.g. new actions in a simulator)
 - Low-label adaptation (frozen encoder + small head on 1–15 days of labels)
 - Generic → domain (off-the-shelf time-series foundation model vs market-specific pre-training)
+- Data tier (Level-3 labels → Level-2 deployment; event-by-event → conflated snapshots)
 
 ## Papers
 <!-- Agent adds papers here, grouped by transfer setting -->
@@ -36,6 +38,7 @@ tags: [map]
 - 📚 [[2026-12-02_zhang_deeplob]]: Zhang, Zohren & Roberts (2019). DeepLOB trained on 5 LSE stocks, tested on 5 unseen ones: accuracy drops by 1.55 / 0.49 / 0.06 points at k = 20 / 50 / 100. No target-trained baseline.
 - 📚 [[2026-12-06_cont_price-impact-of-order-book-events]]: Cont, Kukanov & Stoikov (2014). A linear precursor: the same OFI → price relation holds across 50 US stocks with slope ≈ c / depth (λ̂ = 0.98), but it is fitted per stock and ĉ varies. A shared form, not a shared parameter. Pooled zero-shot use never tested.
 - 🆕 [[2026-12-16_zhang_relative-order-book-mid-price-forecasting]]: Zhang, Fang & Yang (2026, secondary sources only). Trained on 10 SSE stocks, tested on 11 non-training stocks: spread-relative inputs beat z-scores by ΔNLL −0.0352 on unseen stocks vs −0.0176 on new dates of seen stocks. The first held-out-stock normalisation ablation in the brain. On Nasdaq, CSCO/INTC → PCLN/TSLA it falls behind comparators.
+- 🆕 [[2026-12-25_firoozye_queue-position-estimation-l2-l3-supervision]]: Firoozye & Treleaven (2026). Execution, not prediction: [[Queue Position]] estimation on Level-2 feeds, trained with Level-3 labels. **One source → many targets:** an AAPL-trained 16-unit MLP, applied unchanged to 71 Nasdaq stocks, beats per-stock models (median error 3.47% vs 3.64%, 50/71 stocks) and a pooled own model (3.91%), in every tick regime; large-tick books stay hardest (4.61% vs 1.63% small-tick).
 
 ### Cross-market (by retraining: does the recipe transfer?)
 - 📚 [[2026-12-04_prata_lob-based-deep-learning-benchmark]]: Prata et al. (2024). 15 architectures retrained on Nasdaq 2021/2022 after FI-2010. FI-2010 rankings don't carry over: the F1 spread shrinks from ≈ 40 to ≈ 8 points and the top model loses ≈ 20 points. No weights are transferred.
@@ -48,12 +51,16 @@ tags: [map]
 
 ### Cross-asset-class (pre-train once → zero-shot / frozen probe)
 - 🆕 [[2026-12-19_pandey_tickssm-3-nested-multi-horizon-order-flow]]: Pandey (2026). [[TickSSM]] 3 (3.54M) pre-trained self-supervised on trades from crypto futures, Nasdaq equities, FX and gold. Zero-shot 60 s volatility RankIC +0.809 on an unseen coin (60 days) and best on Polymarket (+0.418 vs LightGBM +0.350), but venue-fitted LightGBM/HAR lead on FX, gold and 2012 Nasdaq. Volatility transfers; return direction hardly does (≤ 0.07). Trades only, single seed.
+- 🆕 [[2026-12-25_firoozye_queue-position-estimation-l2-l3-supervision]]: equities → index futures with no retraining. The AAPL logistic queue-position model (Aug 2026) gets 5.2% error on CME E-mini S&P 500 futures (one day, Mar 2025), the same as an ES-trained MLP (pessimistic rule 8.2%). Also crosses venue, data vendor and year. Execution task.
 
 ### Pre-train → frozen encoder (held-out assets, low labels)
 - 🆕 [[2026-12-21_linna_lobre-transferable-lob-representations]]: Linna, Baltakys & Kanniainen (2026, abstract only). [[LOBRE]]: a transformer pre-trained label-free on Nasdaq Level-3 messages of 6 assets, frozen, with a small head on 1 or 15 days of labels. +0.049 Macro-F1 over the same transformer from scratch across 12 assets (6 held out; every asset improves, most with 1 day of labels) and +0.049 on 6 more assets from other sectors six months later. Ties GBDT on 28 hand-crafted features. Masked modelling alone gives no usable frozen representation; forecasting future order-flow aggregates (AAF) does (+0.055).
 
 ### Pre-train → probe / fine-tune / reuse head (market data, not LOB)
 - 🆕 [[2026-12-24_iosifidis_hermes-pretrained-foundation-model-intraday]]: Iosifidis (2026). [[HERMES]]: a 2.4M-parameter Transformer pre-trained on 22.5 years of US one-minute bars (1,971 tickers) with multi-horizon quantile targets. Next-hour volatility QLIKE: fine-tuned 0.1330, frozen linear probe 0.1333, same network from scratch 0.1356, GRU 0.1354. Only +1.9% over from scratch, but beats generic [[Time-Series Foundation Model|time-series foundation models]] zero-shot by +7.5% to +84.8%. With 10k labels, reusing the pre-trained forecast head beats fine-tuning. Bars only, US only.
+
+### Cross-feed-granularity (event-by-event → snapshots)
+- 🆕 [[2026-12-25_firoozye_queue-position-estimation-l2-l3-supervision]]: the event-trained AAPL queue-position model's median error across 71 stocks rises from 2.58% (every event) to 7.83% / 10.18% / 13.29% on 1 / 10 / 100 ms conflated snapshots; retraining on conflated data helps mainly on deep, large-tick books (BAC). The brain's first measured sampling-cadence shift.
 
 ### Cross-regime / cross-time
 - 🆕 [[2026-12-21_linna_lobre-transferable-lob-representations]]: a frozen pre-trained encoder keeps its +0.049 Macro-F1 lead on 6 additional assets from other sectors tested six months later (abstract only).

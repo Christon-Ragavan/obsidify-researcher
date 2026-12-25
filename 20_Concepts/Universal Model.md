@@ -19,6 +19,7 @@ It is the simplest form of cross-asset transfer, and the baseline any transfer o
 - [[2026-12-19_pandey_tickssm-3-nested-multi-horizon-order-flow]]: pooling across asset classes rather than stocks. One model for crypto futures, Nasdaq equities, FX and gold (63 shards, no symbol identifiers per the v1 card), applied unchanged to an unseen coin and to Polymarket.
 - [[2026-12-21_linna_lobre-transferable-lob-representations]]: one encoder pre-trained on 6 Nasdaq assets, shared frozen across 18 assets with a small per-task head; better than from-scratch on every one of the 12 main assets (abstract only).
 - [[2026-12-24_iosifidis_hermes-pretrained-foundation-model-intraday]]: one pre-trained model serving ~2,000 US stocks through scale-free inputs and a daily context token (one-minute bars). Tested on later dates, not on unseen tickers or other markets.
+- [[2026-12-25_firoozye_queue-position-estimation-l2-l3-supervision]]: a **single-source** variant. A 16-unit MLP trained on AAPL alone, applied unchanged to 71 other Nasdaq stocks, beats each stock's own model (median queue-position error 3.47% vs 3.64%; 50 of 71 stocks) and a pooled own model (3.91%); its logistic version also ties an ES-trained model on CME E-mini futures (5.2% vs 5.2%). Execution task, not prediction.
 
 ## Related concepts
-[[Transfer Learning]] · [[Pre-training and Fine-tuning]] · [[Domain Adaptation]] · [[Non-Stationarity]] · [[Price Impact]] · [[RelaLOB]] · [[TickSSM]] · [[LOBRE]] · [[HERMES]]
+[[Transfer Learning]] · [[Pre-training and Fine-tuning]] · [[Domain Adaptation]] · [[Non-Stationarity]] · [[Price Impact]] · [[RelaLOB]] · [[TickSSM]] · [[LOBRE]] · [[HERMES]] · [[Queue Position]]
