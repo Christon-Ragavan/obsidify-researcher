@@ -559,6 +559,33 @@
    "y": 2040,
    "width": 260,
    "height": 60
+  },
+  {
+   "id": "c-queue",
+   "type": "file",
+   "file": "20_Concepts/Queue Position.md",
+   "x": -380,
+   "y": 1980,
+   "width": 260,
+   "height": 60
+  },
+  {
+   "id": "c-dagger",
+   "type": "file",
+   "file": "20_Concepts/DAgger.md",
+   "x": -380,
+   "y": 2080,
+   "width": 260,
+   "height": 60
+  },
+  {
+   "id": "p-firoozye-2026",
+   "type": "file",
+   "file": "10_Papers/2026-12-25_firoozye_queue-position-estimation-l2-l3-supervision.md",
+   "x": 40,
+   "y": 2140,
+   "width": 260,
+   "height": 90
   }
  ],
  "edges": [
@@ -1672,6 +1699,99 @@
    "id": "e-moc-lob-c-hermes",
    "fromNode": "moc-lob",
    "toNode": "c-hermes"
+  },
+  {
+   "id": "e-p-firoozye-2026-c-queue",
+   "fromNode": "p-firoozye-2026",
+   "toNode": "c-queue",
+   "label": "estimates (online, on Level-2 feeds)"
+  },
+  {
+   "id": "e-p-firoozye-2026-c-l3",
+   "fromNode": "p-firoozye-2026",
+   "toNode": "c-l3",
+   "label": "uses as labels (exact queue ahead)"
+  },
+  {
+   "id": "e-p-firoozye-2026-c-dagger",
+   "fromNode": "p-firoozye-2026",
+   "toNode": "c-dagger",
+   "label": "trains with (3 passes, impact-weighted)"
+  },
+  {
+   "id": "e-p-firoozye-2026-c-lobster",
+   "fromNode": "p-firoozye-2026",
+   "toNode": "c-lobster",
+   "label": "evaluates on (71 Nasdaq stocks, 10 levels)"
+  },
+  {
+   "id": "e-p-firoozye-2026-c-um",
+   "fromNode": "p-firoozye-2026",
+   "toNode": "c-um",
+   "label": "transfers to (AAPL → 71 stocks, single source)"
+  },
+  {
+   "id": "e-p-firoozye-2026-c-tl",
+   "fromNode": "p-firoozye-2026",
+   "toNode": "c-tl",
+   "label": "transfers to (equities → E-mini futures, zero-shot)"
+  },
+  {
+   "id": "e-p-firoozye-2026-c-hand",
+   "fromNode": "p-firoozye-2026",
+   "toNode": "c-hand",
+   "label": "uses (11 relative cancel features)"
+  },
+  {
+   "id": "e-p-firoozye-2026-c-lob",
+   "fromNode": "p-firoozye-2026",
+   "toNode": "c-lob",
+   "label": "uses (Level-2 view vs Level-3 truth)"
+  },
+  {
+   "id": "e-p-firoozye-2026-c-ns",
+   "fromNode": "p-firoozye-2026",
+   "toNode": "c-ns",
+   "label": "transfers to (2026 model → 2025 futures); breaks under snapshot conflation"
+  },
+  {
+   "id": "e-p-firoozye-2026-p-zhang-2026",
+   "fromNode": "p-firoozye-2026",
+   "toNode": "p-zhang-2026",
+   "label": "agrees: relative, scale-free inputs transfer across stocks"
+  },
+  {
+   "id": "e-p-firoozye-2026-p-linna-2026",
+   "fromNode": "p-firoozye-2026",
+   "toNode": "p-linna-2026",
+   "label": "complements: Level-3 data as labels, not as input"
+  },
+  {
+   "id": "e-c-queue-c-lob",
+   "fromNode": "c-queue",
+   "toNode": "c-lob",
+   "label": "hidden in the Level-2 view of"
+  },
+  {
+   "id": "e-c-queue-c-l3",
+   "fromNode": "c-queue",
+   "toNode": "c-l3",
+   "label": "observed exactly in"
+  },
+  {
+   "id": "e-moc-lob-c-queue",
+   "fromNode": "moc-lob",
+   "toNode": "c-queue"
+  },
+  {
+   "id": "e-moc-lob-c-dagger",
+   "fromNode": "moc-lob",
+   "toNode": "c-dagger"
+  },
+  {
+   "id": "e-moc-tl-c-dagger",
+   "fromNode": "moc-tl",
+   "toNode": "c-dagger"
   }
  ]
 }
