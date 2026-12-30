@@ -16,6 +16,7 @@ Different stocks, exchanges and periods are different domains of the same predic
 - [[2026-12-02_zhang_deeplob]]: z-scores each stock's inputs with its own previous 5 days, a simple implicit adaptation step that puts all stocks on one scale. Not ablated, so its share of the transfer result is unknown.
 - [[2026-12-03_ntakaris_benchmark-dataset-mid-price-forecasting]]: not a transfer paper, but shows how large preprocessing effects are: on [[FI-2010]] the same RBF baseline gains ~13 F1 points just from z-score instead of raw inputs. See [[Feature Normalisation]].
 - [[2026-12-16_zhang_relative-order-book-mid-price-forecasting]]: invariance by construction. Spread-relative inputs remove price level, volume scale and tick size, so source and target stocks look alike before training; the gain is largest on unseen stocks.
+- [[2026-12-30_shadbolt_risto-factored-order-book-tokenization]]: a negative result for online, unsupervised adaptation: test-time-training memories that update their weights on the test stream lose to a stateful LSTM within the trading day (slower, less accurate, worse calibrated). Whether they help at wall-clock horizons is open (abstract only). See [[Test-Time Adaptation]].
 
 ## Related concepts
-[[Transfer Learning]] · [[Non-Stationarity]] · [[Feature Normalisation]] · [[RelaLOB]]
+[[Transfer Learning]] · [[Non-Stationarity]] · [[Feature Normalisation]] · [[RelaLOB]] · [[Test-Time Adaptation]]

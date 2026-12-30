@@ -20,6 +20,8 @@ tags: [map]
 - [[HERMES]] (pre-trained intraday foundation model on minute bars; scale-free window + context token)
 - [[Time-Series Foundation Model]] (generic zero-shot forecasters: Chronos, TimesFM, Kronos)
 - [[DAgger]] (training on the model's own rollouts: self-induced distribution shift)
+- [[Test-Time Adaptation]] (unsupervised weight updates on the target stream; test-time training)
+- [[LOB Tokenization]] (the vocabulary a pre-trained LOB model reuses on new assets)
 
 ## Transfer settings in LOB research
 - Cross-asset (stock → stock)
@@ -30,6 +32,7 @@ tags: [map]
 - Low-label adaptation (frozen encoder + small head on 1–15 days of labels)
 - Generic → domain (off-the-shelf time-series foundation model vs market-specific pre-training)
 - Data tier (Level-3 labels → Level-2 deployment; event-by-event → conflated snapshots)
+- Within-session drift (adapt weights online vs condition on the day's history)
 
 ## Papers
 <!-- Agent adds papers here, grouped by transfer setting -->
@@ -63,6 +66,7 @@ tags: [map]
 - 🆕 [[2026-12-25_firoozye_queue-position-estimation-l2-l3-supervision]]: the event-trained AAPL queue-position model's median error across 71 stocks rises from 2.58% (every event) to 7.83% / 10.18% / 13.29% on 1 / 10 / 100 ms conflated snapshots; retraining on conflated data helps mainly on deep, large-tick books (BAC). The brain's first measured sampling-cadence shift.
 
 ### Cross-regime / cross-time
+- 🆕 [[2026-12-30_shadbolt_risto-factored-order-book-tokenization]]: Shadbolt, Hansen & Kanniainen (2026, abstract only). Intraday drift, two answers compared: **conditioning** (an LSTM that carries its state through the trading day) beats **online adaptation** (four [[Test-Time Adaptation|test-time-training]] memories: 7–25× slower, worse calibrated than every baseline, 0.046–0.072 macro-F1 behind) on LOBSTER AAPL/TSLA/NVDA. Event-time horizons only; no cross-asset test.
 - 🆕 [[2026-12-21_linna_lobre-transferable-lob-representations]]: a frozen pre-trained encoder keeps its +0.049 Macro-F1 lead on 6 additional assets from other sectors tested six months later (abstract only).
 - 🆕 [[2026-12-24_iosifidis_hermes-pretrained-foundation-model-intraday]]: pre-training ends Dec 2023, testing runs Jul 2025 – Nov 2026; the model still beats all baselines, but decay across the 17 test months isn't measured (one pooled average).
 - 📚 [[2026-12-06_cont_price-impact-of-order-book-events]]: intraday regime shift. Price impact is ~5× higher at the open than at the close, and conditioning on depth explains it: adaptation by an observable covariate.

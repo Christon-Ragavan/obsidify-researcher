@@ -17,6 +17,7 @@ The standard task in LOB deep learning. Results depend heavily on label definiti
 - [[2026-12-03_ntakaris_benchmark-dataset-mid-price-forecasting]]: sets up the task as a public benchmark ([[FI-2010]]): 3 classes, F1 as the headline metric because the stationary class dominates at short horizons.
 - [[2026-12-06_cont_price-impact-of-order-book-events]]: not a forecast. Concurrent [[Order Flow Imbalance]] explains 65% of 10-second mid-price changes, which suggests that predicting the mid-price is largely predicting the next interval's order flow.
 - [[2026-12-16_zhang_relative-order-book-mid-price-forecasting]]: probabilistic three-state forecasting scored by NLL and calibration, not F1 alone. Finds most of the skill is in predicting *whether* the mid moves (activity), not *which way*.
+- [[2026-12-30_shadbolt_risto-factored-order-book-tokenization]]: event-level mid-price direction on LOBSTER AAPL/TSLA/NVDA, judged on discrimination, discrimination by confidence, calibration and latency. A secondary summary puts macro-F1 at ≈ 0.49 (stateful LSTM), so gains between inputs and memories are small (abstract only).
 
 ## Related concepts
-[[Limit Order Book]] · [[Non-Stationarity]] · [[Mid-Price Labelling]] · [[DeepLOB]] · [[Order Flow Imbalance]] · [[Probabilistic Forecasting]] · [[RelaLOB]]
+[[Limit Order Book]] · [[Non-Stationarity]] · [[Mid-Price Labelling]] · [[DeepLOB]] · [[Order Flow Imbalance]] · [[Probabilistic Forecasting]] · [[RelaLOB]] · [[LOB Tokenization]]
