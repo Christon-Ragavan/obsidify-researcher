@@ -13,6 +13,7 @@ It decides how much history a model needs as input, and so the context length th
 
 ## Papers
 - [[2026-12-01_sirignano_universal-features-of-price-formation]]: an LSTM beats a feed-forward net. 5,000 lags (≈2 hours) beat 100 lags across 1,000 stocks.
+- [[2026-12-30_shadbolt_risto-factored-order-book-tokenization]]: session memory. Carrying an LSTM's state through the trading day (rather than resetting it per window) helps in every asset and horizon, at ≈ 1% extra latency (abstract only).
 
 ## Related concepts
-[[LSTM]] · [[Limit Order Book]] · [[Non-Stationarity]]
+[[LSTM]] · [[Limit Order Book]] · [[Non-Stationarity]] · [[Test-Time Adaptation]]

@@ -586,6 +586,33 @@
    "y": 2140,
    "width": 260,
    "height": 90
+  },
+  {
+   "id": "p-shadbolt-2026",
+   "type": "file",
+   "file": "10_Papers/2026-12-30_shadbolt_risto-factored-order-book-tokenization.md",
+   "x": 40,
+   "y": 2260,
+   "width": 260,
+   "height": 90
+  },
+  {
+   "id": "c-tokenize",
+   "type": "file",
+   "file": "20_Concepts/LOB Tokenization.md",
+   "x": -380,
+   "y": 2180,
+   "width": 260,
+   "height": 60
+  },
+  {
+   "id": "c-tta",
+   "type": "file",
+   "file": "20_Concepts/Test-Time Adaptation.md",
+   "x": -380,
+   "y": 2280,
+   "width": 260,
+   "height": 60
   }
  ],
  "edges": [
@@ -1792,6 +1819,116 @@
    "id": "e-moc-tl-c-dagger",
    "fromNode": "moc-tl",
    "toNode": "c-dagger"
+  },
+  {
+   "id": "e-p-shadbolt-2026-c-tokenize",
+   "fromNode": "p-shadbolt-2026",
+   "toNode": "c-tokenize",
+   "label": "introduces (RISTO, factored tokenizer)"
+  },
+  {
+   "id": "e-p-shadbolt-2026-c-tta",
+   "fromNode": "p-shadbolt-2026",
+   "toNode": "c-tta",
+   "label": "evaluates (4 test-time-training memories: lose)"
+  },
+  {
+   "id": "e-p-shadbolt-2026-c-lstm",
+   "fromNode": "p-shadbolt-2026",
+   "toNode": "c-lstm",
+   "label": "uses (stateful LSTM: session memory wins)"
+  },
+  {
+   "id": "e-p-shadbolt-2026-c-prob",
+   "fromNode": "p-shadbolt-2026",
+   "toNode": "c-prob",
+   "label": "evaluates calibration (ECE)"
+  },
+  {
+   "id": "e-p-shadbolt-2026-c-lobster",
+   "fromNode": "p-shadbolt-2026",
+   "toNode": "c-lobster",
+   "label": "evaluates on (AAPL, TSLA, NVDA; 94 days)"
+  },
+  {
+   "id": "e-p-shadbolt-2026-c-mid",
+   "fromNode": "p-shadbolt-2026",
+   "toNode": "c-mid",
+   "label": "predicts (mid-price direction)"
+  },
+  {
+   "id": "e-p-shadbolt-2026-c-ns",
+   "fromNode": "p-shadbolt-2026",
+   "toNode": "c-ns",
+   "label": "handles intraday drift by memory, not adaptation"
+  },
+  {
+   "id": "e-p-shadbolt-2026-c-deeplob",
+   "fromNode": "p-shadbolt-2026",
+   "toNode": "c-deeplob",
+   "label": "compares with (raw book tensor)"
+  },
+  {
+   "id": "e-p-shadbolt-2026-c-attn",
+   "fromNode": "p-shadbolt-2026",
+   "toNode": "c-attn",
+   "label": "uses (Transformer classifier)"
+  },
+  {
+   "id": "e-p-shadbolt-2026-c-lm",
+   "fromNode": "p-shadbolt-2026",
+   "toNode": "c-lm",
+   "label": "extends (state carried across the day)"
+  },
+  {
+   "id": "e-p-shadbolt-2026-p-linna-2026",
+   "fromNode": "p-shadbolt-2026",
+   "toNode": "p-linna-2026",
+   "label": "same group; tokenizer vs LOBERT-style encoding"
+  },
+  {
+   "id": "e-p-shadbolt-2026-p-pandey-2026",
+   "fromNode": "p-shadbolt-2026",
+   "toNode": "p-pandey-2026",
+   "label": "agrees: adapt lightly, don't retrain online"
+  },
+  {
+   "id": "e-c-tta-c-da",
+   "fromNode": "c-tta",
+   "toNode": "c-da",
+   "label": "is a form of"
+  },
+  {
+   "id": "e-c-tokenize-c-lobre",
+   "fromNode": "c-tokenize",
+   "toNode": "c-lobre",
+   "label": "input layer of"
+  },
+  {
+   "id": "e-c-tokenize-c-l3",
+   "fromNode": "c-tokenize",
+   "toNode": "c-l3",
+   "label": "tokenises"
+  },
+  {
+   "id": "e-moc-lob-c-tokenize",
+   "fromNode": "moc-lob",
+   "toNode": "c-tokenize"
+  },
+  {
+   "id": "e-moc-lob-c-tta",
+   "fromNode": "moc-lob",
+   "toNode": "c-tta"
+  },
+  {
+   "id": "e-moc-tl-c-tta",
+   "fromNode": "moc-tl",
+   "toNode": "c-tta"
+  },
+  {
+   "id": "e-moc-tl-c-tokenize",
+   "fromNode": "moc-tl",
+   "toNode": "c-tokenize"
   }
  ]
 }

@@ -20,6 +20,8 @@ tags: [map]
 - [[Realized Volatility]]
 - [[Level-3 Order Book Data]]
 - [[Queue Position]] (execution-side; volume ahead of a resting order)
+- [[LOB Tokenization]] (how events become tokens: joint vocabulary vs factored fields)
+- [[Test-Time Adaptation]] (weights updated online on the test stream)
 
 ## Models
 - [[LSTM]]
@@ -53,6 +55,9 @@ tags: [map]
 ### Transformers
 - 📚 [[2026-12-05_wallbridge_transformers-for-limit-order-books]]: Wallbridge (2020). [[TransLOB]]: dilated causal convolutions + a 2-block causal Transformer on raw FI-2010 snapshots. Reports F1 88.7 / 80.7 / 88.2 at k = 10 / 20 / 50 (vs DeepLOB 83.4 / 72.8 / 80.4), but [[LOBCAST]] reproduces only 59.4. Calls for self-supervised pre-training.
 - 🆕 [[2026-12-21_linna_lobre-transferable-lob-representations]]: Linna, Baltakys & Kanniainen (2026, abstract only). [[LOBRE]]: a transformer encoder over raw Nasdaq Level-3 messages (one token per message), pre-trained label-free (future order-flow aggregates + masked messages) and used frozen with a small head. Beats the same transformer from scratch on 12/12 assets (+0.049 Macro-F1 on average) on four unnamed short-horizon tasks; ties GBDT and logistic regression on 28 hand-crafted features.
+
+### Event-level inputs & session memory (tokenizers, LSTM state, test-time training)
+- 🆕 [[2026-12-30_shadbolt_risto-factored-order-book-tokenization]]: Shadbolt, Hansen & Kanniainen (2026, abstract only). Two controlled studies on 94 days of [[LOBSTER]] AAPL/TSLA/NVDA mid-price direction. RISTO, a factored [[LOB Tokenization|tokenizer]] (per-field embeddings + continuous residuals), is the best-calibrated input under both an LSTM and a Transformer (vs LOBERT-style and DeepLOB-style raw inputs). An [[LSTM]] that keeps its state through the trading day beats the stateless one everywhere at ≈ 1% extra latency; four [[Test-Time Adaptation|test-time-training]] memories are 7–25× slower and 0.046–0.072 macro-F1 behind.
 
 ### Probabilistic forecasting & scale-invariant inputs
 - 🆕 [[2026-12-16_zhang_relative-order-book-mid-price-forecasting]]: Zhang, Fang & Yang (2026, secondary sources only). [[RelaLOB]]: spread-relative book coordinates + window attention + a bid-ask branch, three-state probabilities scored by NLL. Best NLL on SSE (0.8447 vs SimLOB 0.8531); skill is mostly in predicting *whether* the mid moves, not *which way*. An OFI–QI logit is competitive on large-tick Nasdaq stocks.

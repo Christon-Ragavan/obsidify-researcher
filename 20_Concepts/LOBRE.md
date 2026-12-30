@@ -13,6 +13,7 @@ It's a pre-trained LOB encoder built for the low-label, new-asset setting: froze
 
 ## Papers
 - [[2026-12-21_linna_lobre-transferable-lob-representations]]: introduces LOBRE and AAF. Frozen encoder +0.049 Macro-F1 over from-scratch on average across 12 assets, largest gain with 1 day of labels; matches GBDT and logistic regression on 28 hand-crafted features. Adding AAF to MMM: +0.055 (0.039 survives readout retraining). AAF alone, frozen, beats both feature models on all 6 pre-training assets (abstract only).
+- [[2026-12-30_shadbolt_risto-factored-order-book-tokenization]]: same last author (Kanniainen). Introduces RISTO, a factored message tokenizer, and finds it better calibrated than the LOBERT-style joint vocabulary used by LOBRE's predecessor; no pre-training in that paper (abstract only).
 
 ## Related concepts
-[[Self-Supervised Learning]] · [[Pre-training and Fine-tuning]] · [[Parameter-Efficient Fine-tuning]] · [[Level-3 Order Book Data]] · [[Attention Mechanism]] · [[Order Flow Imbalance]] · [[TickSSM]] · [[TransLOB]]
+[[Self-Supervised Learning]] · [[Pre-training and Fine-tuning]] · [[Parameter-Efficient Fine-tuning]] · [[Level-3 Order Book Data]] · [[Attention Mechanism]] · [[Order Flow Imbalance]] · [[TickSSM]] · [[TransLOB]] · [[LOB Tokenization]]
