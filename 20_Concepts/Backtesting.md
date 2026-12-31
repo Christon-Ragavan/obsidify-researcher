@@ -14,6 +14,7 @@ A model can look strong on F1 and still lose money once costs are included, so c
 ## Papers
 - [[2026-12-04_prata_lob-based-deep-learning-benchmark]]: backtests 15 models on LOB-2021 test days (13–15 July 2021, $10k, one share per trade, no fees). Only LSTR and NFLX are profitable, and returns track each stock's own daily move.
 - [[2026-12-19_pandey_tickssm-3-nested-multi-horizon-order-flow]]: gross mid-to-mid markouts **before fees** for OFI- and volatility-gated strategies and an Avellaneda-Stoikov market maker (Sharpe +41.12 on 60 days of SUIUSDT). Not net, tradeable numbers.
+- [[2026-12-31_pandey_tickssm-4-bounded-drive-oscillatory-ssm-full-lob]]: scores every model by **net-of-spread** PnL (buy at the ask, sell at the bid at t + h), with 1-hour block-bootstrap CIs and a +1 bps fee stress (Base keeps +48.0 bps, DeepLOB-GRU −115.1 bps). Still before most exchange fees; the author says retail taker fees exceed the edge. See [[Transaction Costs]].
 
 ## Related concepts
 [[Mid-Price Prediction]] · [[LOBCAST]] · [[Walk-Forward Validation]]

@@ -17,6 +17,7 @@ It is the standard baseline in LOB deep learning, and most new models report aga
 - [[2026-12-05_wallbridge_transformers-for-limit-order-books]]: used as the main baseline (F1 83.40 / 72.82 / 80.35 at k = 10 / 20 / 50, copied from the DeepLOB paper), which [[TransLOB]] reports beating at every horizon.
 - [[2026-12-16_zhang_relative-order-book-mid-price-forecasting]]: one of the baselines for [[RelaLOB]] on SSE and Nasdaq (scores not in the secondary summary).
 - [[2026-12-24_iosifidis_hermes-pretrained-foundation-model-intraday]]: adapted DeepLOB used as a baseline on one-minute bars (no order book). Second best on rest-of-day volatility (QLIKE 0.1161 vs fine-tuned [[HERMES]] 0.1148).
+- [[2026-12-31_pandey_tickssm-4-bounded-drive-oscillatory-ssm-full-lob]]: a "fair" DeepLOB-GRU (359.4K parameters, same spatial encoder and book deltas, 2-layer GRU) is the strongest baseline: +782.0 bps net and the best jump AUROC (.719) in Jun 2025, −403.9 bps in Aug/Oct 2025.
 
 ## Related concepts
 [[TransLOB]] · [[Convolutional Neural Network]] · [[LSTM]] · [[Mid-Price Labelling]] · [[Universal Model]] · [[Transfer Learning]] · [[LOBCAST]] · [[Attention Mechanism]] · [[RelaLOB]] · [[HERMES]]
