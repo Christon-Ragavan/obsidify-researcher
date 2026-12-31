@@ -14,6 +14,7 @@ tags: [map]
 - [[ABIDES]] (agent-based market simulator; paired counterfactuals)
 - [[Shanghai Stock Exchange]] Level-2 snapshots (3-second cadence, via the Juyuan vendor; proprietary)
 - CME E-mini S&P 500 futures, market-by-order via Databento (one day, 3 Mar 2025, used by [[2026-12-25_firoozye_queue-position-estimation-l2-l3-supervision|Firoozye & Treleaven]]; no note yet)
+- [[Binance Futures]] perpetuals: USD-M trade tapes ([[2026-12-19_pandey_tickssm-3-nested-multi-horizon-order-flow|TickSSM 3]]; Binance per its v1 model card) and Tardis top-10-level book snapshots ([[2026-12-31_pandey_tickssm-4-bounded-drive-oscillatory-ssm-full-lob|TickSSM 4]])
 - LOBench (snapshots used by [[2026-12-15_sun_passive-action-residual-flow-matching|PAR-FM]]; no note yet, details not checked)
 
 ## Venues
@@ -22,7 +23,7 @@ tags: [map]
 - US Nasdaq via [[LOBSTER]]
 - US consolidated tape (NBBO) via [[NYSE TAQ]]
 - [[Shanghai Stock Exchange]] (China A-shares, snapshot data)
-- Crypto USD-M perpetual futures (BTC, ETH, SUI and others; trade tapes), spot FX (EURUSDT), spot gold (PAXGUSDT) and Polymarket CLOBs, all via [[2026-12-19_pandey_tickssm-3-nested-multi-horizon-order-flow|TickSSM 3]] (no notes yet)
+- Crypto USD-M perpetual futures on [[Binance Futures]] (BTC, ETH, SOL, SUI and others; trade tapes, and 10-level book snapshots in TickSSM 4), spot FX (EURUSDT), spot gold (PAXGUSDT) and Polymarket CLOBs, all via [[2026-12-19_pandey_tickssm-3-nested-multi-horizon-order-flow|TickSSM 3]] (no notes yet except Binance)
 - CME Globex (E-mini S&P 500 futures, market-by-order) via [[2026-12-25_firoozye_queue-position-estimation-l2-l3-supervision|Firoozye & Treleaven]] (no note yet)
 
 ## Protocol concepts
@@ -57,5 +58,6 @@ tags: [map]
 | [[2026-12-24_iosifidis_hermes-pretrained-foundation-model-intraday\|Iosifidis 2026 (HERMES)]] | FirstRate Data one-minute OHLCV bars (no order book) | monthly top 500 US stocks by dollar volume (1,971 tickers); 200 test stocks per session | Jun 2001 – Nov 2026 (pre-train to Dec 2023, test Jul 2025 – Nov 2026) | **cross-time** (1.5-year gap) and pooled cross-stock within one universe; no unseen-ticker or cross-market test |
 | [[2026-12-25_firoozye_queue-position-estimation-l2-l3-supervision\|Firoozye & Treleaven 2026 (queue position)]] | [[LOBSTER]] Nasdaq (10 levels) · full-depth AAPL replays · CME ES market-by-order (Databento) | 71 Nasdaq stocks (27 large-, 16 mid-, 28 small-tick) · AAPL · ES futures | LOBSTER Mar–Jun 2026 (30 days/stock) · AAPL 3–7 Aug 2026 · ES 3 Mar 2025 | **single-source zero-shot cross-stock** (AAPL → 71 stocks) and **cross-asset-class + cross-year** (equities 2026 → futures 2025); cross-feed-granularity (events → 1–100 ms snapshots). Execution target (queue position), not price |
 | [[2026-12-30_shadbolt_risto-factored-order-book-tokenization\|Shadbolt et al. 2026 (RISTO)]] | [[LOBSTER]] Nasdaq (event level) | AAPL, TSLA, NVDA | 94 trading days (dates not in abstract) | none reported: within-asset, chronological; test-time training as within-session adaptation |
+| [[2026-12-31_pandey_tickssm-4-bounded-drive-oscillatory-ssm-full-lob\|Pandey 2026 (TickSSM 4)]] | [[Binance Futures]] perpetuals: Tardis top-10-level L2 snapshots + trades (first day of each month) | train BTC, ETH, SOL · unseen DOGE, XRP, SUI, AVAX | train 1 Jan – 1 Apr 2025 (4 days) · test 1 Jun, 1 Aug, 1 Oct 2025 · SUIUSDT 14 Oct – 12 Dec 2026 (trades-only variants) | **cross-asset (unseen coins) + cross-time (2 and 4–6 months)**, same venue; seen and unseen coins pooled in headline tables; no pre-training |
 
 Back to [[_Index]]

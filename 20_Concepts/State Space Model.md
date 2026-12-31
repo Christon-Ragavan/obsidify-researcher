@@ -13,6 +13,7 @@ Order-book and trade data are long, irregular event streams. An SSM can take the
 
 ## Papers
 - [[2026-12-19_pandey_tickssm-3-nested-multi-horizon-order-flow]]: [[TickSSM]] 3 uses 6 selective SSM blocks (d_model 216, d_state 16) with Δt-conditioned discretisation, a 192 KB streaming state and a fused Triton scan (34.21× faster than the reference).
+- [[2026-12-31_pandey_tickssm-4-bounded-drive-oscillatory-ssm-full-lob]]: [[TickSSM]] 4 replaces the selective block with a **Bounded-Drive Oscillatory ZOH** block: real decay modes plus damped 2 × 2 rotating (complex) modes, each driven through tanh so the state is provably bounded (|s| ≤ 1, ‖z‖ ≤ √2). Peak state on unseen assets falls 9.63 → 0.96; removing the complex modes costs 357 bps and worsens QLIKE (.378 → .601).
 
 ## Related concepts
 [[TickSSM]] · [[LSTM]] · [[Attention Mechanism]] · [[Pre-training and Fine-tuning]] · [[Long Memory]]

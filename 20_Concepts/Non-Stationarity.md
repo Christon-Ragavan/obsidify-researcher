@@ -21,6 +21,7 @@ It's the main reason LOB models degrade over time. In effect, transferring acros
 - [[2026-12-21_linna_lobre-transferable-lob-representations]]: a frozen pre-trained encoder keeps its +0.049 Macro-F1 advantage over from-scratch on 6 additional assets from other sectors tested six months later (abstract only).
 - [[2026-12-25_firoozye_queue-position-estimation-l2-l3-supervision]]: an equity model (AAPL, Aug 2026) applied to CME E-mini futures from Mar 2025 keeps its accuracy (5.2%, same as an ES-trained model): cross-year and cross-asset-class in one step. A shift in feed granularity (event-by-event → 100 ms snapshots) hurts far more (median error 2.58% → 13.29%).
 - [[2026-12-30_shadbolt_risto-factored-order-book-tokenization]]: two answers to intraday drift compared head to head. Conditioning on the day (a stateful LSTM) beats adapting weights online (four test-time-training memories: 7–25× slower, 0.046–0.072 macro-F1 behind, worse calibrated). Event-time horizons only (abstract only).
+- [[2026-12-31_pandey_tickssm-4-bounded-drive-oscillatory-ssm-full-lob]]: a cross-time decay curve inside one venue. Base's 60 s RetIC falls from .17 (Jun 2025) to .04 (Aug/Oct 2025) and its net-of-spread edge from +1,015 to +129 bps, while VolIC rises (.81 → .89). Every baseline turns negative in the later period.
 
 ## Related concepts
 [[Domain Adaptation]] · [[Mid-Price Prediction]] · [[Walk-Forward Validation]] · [[Feature Normalisation]] · [[Price Impact]] · [[Realized Volatility]] · [[LOBRE]] · [[Queue Position]] · [[Test-Time Adaptation]]

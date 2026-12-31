@@ -17,7 +17,7 @@
    "x": -420,
    "y": -120,
    "width": 340,
-   "height": 2520,
+   "height": 2640,
    "color": "4"
   },
   {
@@ -27,7 +27,7 @@
    "x": 0,
    "y": -120,
    "width": 340,
-   "height": 2520,
+   "height": 2640,
    "color": "5"
   },
   {
@@ -37,7 +37,7 @@
    "x": 420,
    "y": -120,
    "width": 340,
-   "height": 2520,
+   "height": 2640,
    "color": "3"
   },
   {
@@ -147,7 +147,7 @@
    "type": "file",
    "file": "30_Maps/Research Gaps.md",
    "x": 20,
-   "y": 2440,
+   "y": 2560,
    "width": 300,
    "height": 70,
    "color": "1"
@@ -611,6 +611,34 @@
    "file": "20_Concepts/Test-Time Adaptation.md",
    "x": -380,
    "y": 2280,
+   "width": 260,
+   "height": 60
+  },
+  {
+   "id": "p-pandey-2026b",
+   "type": "file",
+   "file": "10_Papers/2026-12-31_pandey_tickssm-4-bounded-drive-oscillatory-ssm-full-lob.md",
+   "x": 40,
+   "y": 2380,
+   "width": 260,
+   "height": 90,
+   "color": "5"
+  },
+  {
+   "id": "c-costs",
+   "type": "file",
+   "file": "20_Concepts/Transaction Costs.md",
+   "x": -380,
+   "y": 2380,
+   "width": 260,
+   "height": 60
+  },
+  {
+   "id": "c-binance",
+   "type": "file",
+   "file": "20_Concepts/Binance Futures.md",
+   "x": 460,
+   "y": 1480,
    "width": 260,
    "height": 60
   }
@@ -1929,6 +1957,114 @@
    "id": "e-moc-tl-c-tokenize",
    "fromNode": "moc-tl",
    "toNode": "c-tokenize"
+  },
+  {
+   "id": "e-p-pandey-2026b-c-tickssm",
+   "fromNode": "p-pandey-2026b",
+   "toNode": "c-tickssm",
+   "label": "extends (v4: adds L2 depth, bounded oscillatory SSM)"
+  },
+  {
+   "id": "e-p-pandey-2026b-c-ssm",
+   "fromNode": "p-pandey-2026b",
+   "toNode": "c-ssm",
+   "label": "extends (bounded-drive oscillatory ZOH block)"
+  },
+  {
+   "id": "e-p-pandey-2026b-c-binance",
+   "fromNode": "p-pandey-2026b",
+   "toNode": "c-binance",
+   "label": "evaluates on (Binance perpetuals, unseen coins)"
+  },
+  {
+   "id": "e-p-pandey-2026b-c-um",
+   "fromNode": "p-pandey-2026b",
+   "toNode": "c-um",
+   "label": "transfers to (pooled on 3 coins → unseen coins)"
+  },
+  {
+   "id": "e-p-pandey-2026b-c-ns",
+   "fromNode": "p-pandey-2026b",
+   "toNode": "c-ns",
+   "label": "evaluates (decay 2 → 4–6 months out)"
+  },
+  {
+   "id": "e-p-pandey-2026b-c-rv",
+   "fromNode": "p-pandey-2026b",
+   "toNode": "c-rv",
+   "label": "forecasts (HAR-anchored volatility)"
+  },
+  {
+   "id": "e-p-pandey-2026b-c-ofi",
+   "fromNode": "p-pandey-2026b",
+   "toNode": "c-ofi",
+   "label": "uses (multi-level OFI features)"
+  },
+  {
+   "id": "e-p-pandey-2026b-c-costs",
+   "fromNode": "p-pandey-2026b",
+   "toNode": "c-costs",
+   "label": "uses (net-of-spread edge as target)"
+  },
+  {
+   "id": "e-p-pandey-2026b-c-norm",
+   "fromNode": "p-pandey-2026b",
+   "toNode": "c-norm",
+   "label": "uses (arcsinh distance from mid, log depth)"
+  },
+  {
+   "id": "e-p-pandey-2026b-c-deeplob",
+   "fromNode": "p-pandey-2026b",
+   "toNode": "c-deeplob",
+   "label": "compares with (DeepLOB-GRU baseline)"
+  },
+  {
+   "id": "e-p-pandey-2026b-c-backtest",
+   "fromNode": "p-pandey-2026b",
+   "toNode": "c-backtest",
+   "label": "evaluates (net PnL, block bootstrap)"
+  },
+  {
+   "id": "e-p-pandey-2026b-c-hand",
+   "fromNode": "p-pandey-2026b",
+   "toNode": "c-hand",
+   "label": "uses (24 causal features)"
+  },
+  {
+   "id": "e-p-pandey-2026b-p-pandey-2026",
+   "fromNode": "p-pandey-2026b",
+   "toNode": "p-pandey-2026",
+   "label": "extends (TickSSM 3 → 4)"
+  },
+  {
+   "id": "e-c-costs-c-backtest",
+   "fromNode": "c-costs",
+   "toNode": "c-backtest"
+  },
+  {
+   "id": "e-c-binance-c-lobster",
+   "fromNode": "c-binance",
+   "toNode": "c-lobster"
+  },
+  {
+   "id": "e-moc-lob-c-costs",
+   "fromNode": "moc-lob",
+   "toNode": "c-costs"
+  },
+  {
+   "id": "e-moc-data-c-binance",
+   "fromNode": "moc-data",
+   "toNode": "c-binance"
+  },
+  {
+   "id": "e-moc-tl-p-pandey-2026b",
+   "fromNode": "moc-tl",
+   "toNode": "p-pandey-2026b"
+  },
+  {
+   "id": "e-moc-lob-p-pandey-2026b",
+   "fromNode": "moc-lob",
+   "toNode": "p-pandey-2026b"
   }
  ]
 }
